@@ -4,202 +4,42 @@
 <meta charset="UTF-8">
 <title>Выбери Мне Подарок</title>
 <style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    overflow: hidden;
-    position: relative;
-    padding-bottom: 40px;
-  }
-
-  .snow {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: 
-      radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)),
-      radial-gradient(3px 3px at 40px 70px, #fff, rgba(0,0,0,0)),
-      radial-gradient(4px 4px at 50px 160px, #fff, rgba(0,0,0,0)),
-      radial-gradient(3px 3px at 90px 40px, #fff, rgba(0,0,0,0)),
-      radial-gradient(4px 4px at 130px 80px, #fff, rgba(0,0,0,0));
-    background-repeat: repeat;
-    background-size: 200px 200px;
-    animation: snow 10s linear infinite;
-    z-index: -1;
-    opacity: 0.8;
-  }
-
-  @keyframes snow {
-    0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
-    100% { background-position: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px; }
-  }
-
-  h1 {
-    color: #fff;
-    text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00;
-    margin-top: 70px; 
-    margin-bottom: 10px;
-    font-size: 36px;
-    text-align: center;
-    z-index: 1;
-  }
-
-  .stop-btn {
-    margin-bottom: 20px;
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    color: #fff;
-    background: #ff4757;
-    border: 2px solid #fff;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
-    z-index: 1000;
-    box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
-  }
-
-  .stop-btn:hover {
-    background: #ff6b81;
-    transform: scale(1.05);
-  }
-
-  .stop-btn:disabled {
-    background: #555;
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-  }
-
-  .container {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 20px;
-    z-index: 1;
-    max-width: 800px;
-  }
-
-  .num {
-    width: 120px;
-    height: 120px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 3px solid #ffd700;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-    border-radius: 20px;
-    text-decoration: none;
-    transition: 0.3s;
-    overflow: hidden;
-    background: #fff;
-    position: relative;
-  }
-
-  .num img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: 0.3s;
-  }
-
-  .num:hover {
-    transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
-    border-color: #fff;
-  }
-
-  .num.clicked {
-    border-color: #555;
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
-  }
-
-  .num.clicked img {
-    opacity: 0.3;
-    filter: grayscale(100%);
-  }
-
-  .num.clicked::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -10%;
-    width: 120%;
-    height: 6px;
-    background-color: #ff4757;
-    transform: translateY(-50%) rotate(-45deg);
-    box-shadow: 0 0 10px #ff4757;
-  }
-
-  .run-away-5 {
-    position: fixed;
-    height: 60px;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 3px solid #ffd700;
-    border-radius: 30px; 
-    background: rgba(0, 0, 0, 0.6); 
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-    cursor: pointer;
-    transition: transform 0.3s ease-out; 
-    z-index: 999;
-    user-select: none;
-    top: 0; left: 0;
-    transform: translate(60vw, 60vh);
-    white-space: nowrap; 
-  }
-
-  .five-num {
-    font-size: 36px;
-    font-weight: bold;
-    color: #ffd700;
-    line-height: 1;
-  }
-
-  .warning-text {
-    font-size: 16px;
-    font-weight: bold;
-    color: #ff4757; 
-    text-transform: uppercase;
-    text-shadow: 0 0 5px rgba(255, 71, 87, 0.5);
-  }
-
-  .bottom-gif {
-    margin-top: 30px;
-    max-width: 350px;
-    width: 90%;
-    border-radius: 15px;
-    border: 3px solid #fff;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
-    z-index: 1;
-  }
+  /* ... (Оставляем весь твой CSS без изменений) ... */
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; position: relative; padding-bottom: 40px; }
+  .snow { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(3px 3px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(4px 4px at 50px 160px, #fff, rgba(0,0,0,0)), radial-gradient(3px 3px at 90px 40px, #fff, rgba(0,0,0,0)), radial-gradient(4px 4px at 130px 80px, #fff, rgba(0,0,0,0)); background-repeat: repeat; background-size: 200px 200px; animation: snow 10s linear infinite; z-index: -1; opacity: 0.8; }
+  @keyframes snow { 0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px; } }
+  h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 10px; font-size: 36px; text-align: center; z-index: 1; }
+  .stop-btn { margin-bottom: 20px; padding: 10px 20px; font-size: 16px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 10px rgba(255, 71, 87, 0.5); }
+  .stop-btn:hover { background: #ff6b81; transform: scale(1.05); }
+  .stop-btn:disabled { background: #555; cursor: not-allowed; box-shadow: none; transform: none; }
+  .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 800px; }
+  .num { width: 120px; height: 120px; display: flex; justify-content: center; align-items: center; border: 3px solid #ffd700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); border-radius: 20px; text-decoration: none; transition: 0.3s; overflow: hidden; background: #fff; position: relative; }
+  .num img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+  .num:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); border-color: #fff; }
+  .num.clicked { border-color: #555; box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+  .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
+  .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 6px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 10px #ff4757; }
+  .run-away-5 { position: fixed; height: 60px; padding: 0 20px; display: flex; align-items: center; gap: 10px; border: 3px solid #ffd700; border-radius: 30px; background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); cursor: pointer; transition: transform 0.3s ease-out; z-index: 999; user-select: none; top: 0; left: 0; transform: translate(60vw, 60vh); white-space: nowrap; }
+  .five-num { font-size: 36px; font-weight: bold; color: #ffd700; line-height: 1; }
+  .warning-text { font-size: 16px; font-weight: bold; color: #ff4757; text-transform: uppercase; text-shadow: 0 0 5px rgba(255, 71, 87, 0.5); }
+  .bottom-gif { margin-top: 30px; max-width: 350px; width: 90%; border-radius: 15px; border: 3px solid #fff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); z-index: 1; }
 </style>
 </head>
 <body>
 
 <div class="snow"></div>
-
 <h1>🎉 Выбери Мне Подарок ✨</h1>
-
 <button id="stop-btn" class="stop-btn">🛑 Остановить 5</button>
 
 <div class="container">
-  <!-- Тут я вставил прямые ссылки на картинки, которые ты присылал -->
-  <a id="item-1" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-1')"><img src="https://i.postimg.cc/vB1J10zM/1.jpg" alt="1"></a>
+  <!-- Тут теперь обычные названия файлов, которые ты загрузишь -->
+  <a id="item-1" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
   
-  <a id="item-2" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-2')"><img src="https://i.postimg.cc/6Q9H4K3n/2.jpg" alt="2"></a>
+  <a id="item-2" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
   
-  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="https://i.postimg.cc/3Rq6kHk4/3.jpg" alt="3"></a>
+  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
   
-  <a id="item-4" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-4')"><img src="https://i.postimg.cc/5t9w4k7s/4.jpg" alt="4"></a>
+  <a id="item-4" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-4')"><img src="4.jpg" alt="4"></a>
 </div>
 
 <div class="run-away-5" id="dodger" onclick="showRTX()">
@@ -207,137 +47,18 @@
   <span class="warning-text">Дорого! 😱</span>
 </div>
 
-<!-- Прямая ссылка на гифку с Питером -->
-<img src="https://media.tenor.com/5Y4e5X8iVtAAAAAM/peter-griffin-writing.gif" alt="Питер пишет" class="bottom-gif">
+<!-- Гифка тоже ищется локально -->
+<img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 
 <script>
-  // Очищаем память от старых кликов, чтобы красные линии ушли
+  // (Тут весь твой JS скрипт без изменений)
   localStorage.clear();
-
-  function toggleStrike(id) {
-    const el = document.getElementById(id);
-    if (el.classList.contains('clicked')) {
-      el.classList.remove('clicked');
-      localStorage.removeItem(id);
-    } else {
-      el.classList.add('clicked');
-      localStorage.setItem(id, 'true');
-    }
-  }
-
-  window.onload = function() {
-    const items = ['item-1', 'item-2', 'item-3', 'item-4'];
-    items.forEach(id => {
-      if (localStorage.getItem(id) === 'true') {
-        document.getElementById(id).classList.add('clicked');
-      }
-    });
-  };
-
-  const dodger = document.getElementById('dodger');
-  const stopBtn = document.getElementById('stop-btn');
-  let isStopped = false; 
-  let isMoving = false; 
-
-  document.addEventListener('mousemove', (e) => {
-    if (isStopped || isMoving) return; 
-
-    const rect = dodger.getBoundingClientRect();
-    const dodgerX = rect.left + rect.width / 2;
-    const dodgerY = rect.top + rect.height / 2;
-    const distance = Math.hypot(e.clientX - dodgerX, e.clientY - dodgerY);
-
-    if (distance < 160) { 
-      isMoving = true; 
-
-      let angle = Math.atan2(dodgerY - e.clientY, dodgerX - e.clientX);
-      angle += (Math.random() - 0.5) * 1.5; 
-      
-      const slideDist = 300 + Math.random() * 200;
-      
-      let newX = dodgerX + Math.cos(angle) * slideDist - rect.width / 2;
-      let newY = dodgerY + Math.sin(angle) * slideDist - rect.height / 2;
-
-      const padding = 20;
-      let hitCornerX = false;
-      let hitCornerY = false;
-
-      if (newX <= padding) { newX = padding; hitCornerX = true; }
-      if (newX >= window.innerWidth - rect.width - padding) { newX = window.innerWidth - rect.width - padding; hitCornerX = true; }
-      if (newY <= padding) { newY = padding; hitCornerY = true; }
-      if (newY >= window.innerHeight - rect.height - padding) { newY = window.innerHeight - rect.height - padding; hitCornerY = true; }
-
-      if (hitCornerX && hitCornerY) {
-        dodger.style.transition = 'none'; 
-        const randomX = (window.innerWidth / 2) + (Math.random() - 0.5) * 300;
-        const randomY = (window.innerHeight / 2) + (Math.random() - 0.5) * 300;
-        dodger.style.transform = `translate(${randomX}px, ${randomY}px)`;
-        void dodger.offsetWidth; 
-        dodger.style.transition = 'transform 0.3s ease-out'; 
-      } else {
-        dodger.style.transform = `translate(${newX}px, ${newY}px)`;
-      }
-
-      setTimeout(() => {
-        isMoving = false;
-      }, 300);
-    }
-  });
-
-  stopBtn.addEventListener('click', () => {
-    isStopped = true;
-    stopBtn.innerText = "5 Остановлена 😢";
-    stopBtn.disabled = true; 
-    
-    const rect = dodger.getBoundingClientRect();
-    dodger.style.transition = "transform 1s ease-out"; 
-    
-    const centerX = (window.innerWidth / 2) - (rect.width / 2); 
-    const topY = 10; 
-    dodger.style.transform = `translate(${centerX}px, ${topY}px)`;
-    
-    dodger.style.cursor = "default";
-  });
-
-  function showRTX() {
-    const newWindow = window.open();
-    if (!newWindow) {
-      alert("Пожалуйста, разрешите всплывающие окна в браузере!");
-      return;
-    }
-    newWindow.document.write(`
-      <html>
-        <head>
-          <title>RTX 3060</title>
-          <style>
-            body {
-              margin: 0;
-              height: 100vh;
-              display: flex;
-              justify-content: center;
-              align-items: center;
-              background-color: #000;
-              color: #fff;
-              overflow: hidden;
-            }
-            h1 {
-              font-size: 20vw;
-              font-family: 'Arial', sans-serif;
-              font-weight: bold;
-              text-align: center;
-              text-transform: uppercase;
-              text-shadow: 0 0 20px #00ff00;
-            }
-          </style>
-        </head>
-        <body>
-          <h1>RTX 3060</h1>
-        </body>
-      </html>
-    `);
-    newWindow.document.close();
-  }
+  function toggleStrike(id) { const el = document.getElementById(id); if (el.classList.contains('clicked')) { el.classList.remove('clicked'); localStorage.removeItem(id); } else { el.classList.add('clicked'); localStorage.setItem(id, 'true'); } }
+  window.onload = function() { const items = ['item-1', 'item-2', 'item-3', 'item-4']; items.forEach(id => { if (localStorage.getItem(id) === 'true') { document.getElementById(id).classList.add('clicked'); } }); };
+  const dodger = document.getElementById('dodger'); const stopBtn = document.getElementById('stop-btn'); let isStopped = false; let isMoving = false; 
+  document.addEventListener('mousemove', (e) => { if (isStopped || isMoving) return; const rect = dodger.getBoundingClientRect(); const dodgerX = rect.left + rect.width / 2; const dodgerY = rect.top + rect.height / 2; const distance = Math.hypot(e.clientX - dodgerX, e.clientY - dodgerY); if (distance < 160) { isMoving = true; let angle = Math.atan2(dodgerY - e.clientY, dodgerX - e.clientX); angle += (Math.random() - 0.5) * 1.5; const slideDist = 300 + Math.random() * 200; let newX = dodgerX + Math.cos(angle) * slideDist - rect.width / 2; let newY = dodgerY + Math.sin(angle) * slideDist - rect.height / 2; const padding = 20; let hitCornerX = false; let hitCornerY = false; if (newX <= padding) { newX = padding; hitCornerX = true; } if (newX >= window.innerWidth - rect.width - padding) { newX = window.innerWidth - rect.width - padding; hitCornerX = true; } if (newY <= padding) { newY = padding; hitCornerY = true; } if (newY >= window.innerHeight - rect.height - padding) { newY = window.innerHeight - rect.height - padding; hitCornerY = true; } if (hitCornerX && hitCornerY) { dodger.style.transition = 'none'; const randomX = (window.innerWidth / 2) + (Math.random() - 0.5) * 300; const randomY = (window.innerHeight / 2) + (Math.random() - 0.5) * 300; dodger.style.transform = `translate(${randomX}px, ${randomY}px)`; void dodger.offsetWidth; dodger.style.transition = 'transform 0.3s ease-out'; } else { dodger.style.transform = `translate(${newX}px, ${newY}px)`; } setTimeout(() => { isMoving = false; }, 300); } });
+  stopBtn.addEventListener('click', () => { isStopped = true; stopBtn.innerText = "5 Остановлена 😢"; stopBtn.disabled = true; const rect = dodger.getBoundingClientRect(); dodger.style.transition = "transform 1s ease-out"; const centerX = (window.innerWidth / 2) - (rect.width / 2); const topY = 10; dodger.style.transform = `translate(${centerX}px, ${topY}px)`; dodger.style.cursor = "default"; });
+  function showRTX() { const newWindow = window.open(); if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } newWindow.document.write(`<html><head><title>RTX 3060</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 20vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00ff00; }</style></head><body><h1>RTX 3060</h1></body></html>`); newWindow.document.close(); }
 </script>
-
 </body>
 </html>
