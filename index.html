@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <title>Выбери Мне Подарок</title>
 <style>
-  /* ... (Оставляем весь твой CSS без изменений) ... */
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; position: relative; padding-bottom: 40px; }
   .snow { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(3px 3px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(4px 4px at 50px 160px, #fff, rgba(0,0,0,0)), radial-gradient(3px 3px at 90px 40px, #fff, rgba(0,0,0,0)), radial-gradient(4px 4px at 130px 80px, #fff, rgba(0,0,0,0)); background-repeat: repeat; background-size: 200px 200px; animation: snow 10s linear infinite; z-index: -1; opacity: 0.8; }
   @keyframes snow { 0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px; } }
@@ -32,14 +31,14 @@
 <button id="stop-btn" class="stop-btn">🛑 Остановить 5</button>
 
 <div class="container">
-  <!-- Тут теперь обычные названия файлов, которые ты загрузишь -->
-  <a id="item-1" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
+  <!-- ВСТАВЛЕНЫ ТОЧНЫЕ НАЗВАНИЯ ТВОИХ ФАЙЛОВ С GITHUB -->
+  <a id="item-1" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg.jpeg" alt="1"></a>
   
-  <a id="item-2" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
+  <a id="item-2" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg.jpeg" alt="2"></a>
   
-  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
+  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg.webp" alt="3"></a>
   
-  <a id="item-4" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-4')"><img src="4.jpg" alt="4"></a>
+  <a id="item-4" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-4')"><img src="4.jpg.webp" alt="4"></a>
 </div>
 
 <div class="run-away-5" id="dodger" onclick="showRTX()">
@@ -47,11 +46,10 @@
   <span class="warning-text">Дорого! 😱</span>
 </div>
 
-<!-- Гифка тоже ищется локально -->
+<!-- Гифка (название peter.gif у тебя правильное) -->
 <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 
 <script>
-  // (Тут весь твой JS скрипт без изменений)
   localStorage.clear();
   function toggleStrike(id) { const el = document.getElementById(id); if (el.classList.contains('clicked')) { el.classList.remove('clicked'); localStorage.removeItem(id); } else { el.classList.add('clicked'); localStorage.setItem(id, 'true'); } }
   window.onload = function() { const items = ['item-1', 'item-2', 'item-3', 'item-4']; items.forEach(id => { if (localStorage.getItem(id) === 'true') { document.getElementById(id).classList.add('clicked'); } }); };
