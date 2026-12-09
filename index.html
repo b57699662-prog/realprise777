@@ -24,7 +24,28 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  .run-away-5 { position: fixed; height: 80px; padding: 0 30px; display: flex; align-items: center; gap: 15px; border: 4px solid #ffd700; border-radius: 40px; background: rgba(0, 0, 0, 0.7); box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); cursor: pointer; transition: transform 0.3s ease-out; z-index: 999; user-select: none; top: 0; left: 0; transform: translate(60vw, 60vh); white-space: nowrap; }
+  /* Пятерка: добавил pointer-events: none; чтобы её нельзя было кликнуть, пока она летает */
+  .run-away-5 { 
+    position: fixed; 
+    height: 80px; 
+    padding: 0 30px; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    border: 4px solid #ffd700; 
+    border-radius: 40px; 
+    background: rgba(0, 0, 0, 0.7); 
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); 
+    pointer-events: none; /* БЛОКИРУЕТ КЛИКИ И КУРСОР */
+    transition: transform 0.6s ease-in-out; 
+    z-index: 999; 
+    user-select: none; 
+    top: 0; 
+    left: 0; 
+    transform: translate(50vw, 50vh); 
+    white-space: nowrap; 
+  }
+  
   .five-num { font-size: 48px; font-weight: bold; color: #ffd700; line-height: 1; }
   .warning-text { font-size: 20px; font-weight: bold; color: #ff4757; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 71, 87, 0.6); }
   
@@ -41,16 +62,12 @@
 
 <div class="container">
   <!-- ССЫЛКИ ПЕРЕМЕШАНЫ! -->
-  <!-- 1: Геймпад -->
   <a id="item-1" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
   
-  <!-- 2: Коврик -->
   <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
   
-  <!-- 3: Клавиатура -->
   <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
   
-  <!-- 4: Блок питания -->
   <a id="item-4" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-4')"><img src="4.jpg" alt="4"></a>
 </div>
 
@@ -72,56 +89,38 @@
   const stopBtn = document.getElementById('stop-btn'); 
   const img5 = document.getElementById('image-5');
   let isStopped = false; 
-  let isMoving = false; 
+  let flyInterval;
 
-  document.addEventListener('mousemove', (e) => { 
-    if (isStopped || isMoving) return; 
-    const rect = dodger.getBoundingClientRect(); 
-    const dodgerX = rect.left + rect.width / 2; 
-    const dodgerY = rect.top + rect.height / 2; 
-    const distance = Math.hypot(e.clientX - dodgerX, e.clientY - dodgerY); 
-    
-    if (distance < 180) {
-      isMoving = true; 
-      let angle = Math.atan2(dodgerY - e.clientY, dodgerX - e.clientX); 
-      angle += (Math.random() - 0.5) * 1.5; 
-      const slideDist = 350 + Math.random() * 200; 
-      let newX = dodgerX + Math.cos(angle) * slideDist - rect.width / 2; 
-      let newY = dodgerY + Math.sin(angle) * slideDist - rect.height / 2; 
-      const padding = 20; 
-      let hitCornerX = false; 
-      let hitCornerY = false; 
-      
-      if (newX <= padding) { newX = padding; hitCornerX = true; } 
-      if (newX >= window.innerWidth - rect.width - padding) { newX = window.innerWidth - rect.width - padding; hitCornerX = true; } 
-      if (newY <= padding) { newY = padding; hitCornerY = true; } 
-      if (newY >= window.innerHeight - rect.height - padding) { newY = window.innerHeight - rect.height - padding; hitCornerY = true; } 
-      
-      if (hitCornerX && hitCornerY) { 
-        dodger.style.transition = 'none'; 
-        const randomX = (window.innerWidth / 2) + (Math.random() - 0.5) * 300; 
-        const randomY = (window.innerHeight / 2) + (Math.random() - 0.5) * 300; 
-        dodger.style.transform = `translate(${randomX}px, ${randomY}px)`; 
-        void dodger.offsetWidth; 
-        dodger.style.transition = 'transform 0.3s ease-out'; 
-      } else { 
-        dodger.style.transform = `translate(${newX}px, ${newY}px)`; 
-      } 
-      setTimeout(() => { isMoving = false; }, 300); 
-    } 
-  });
+  function startFlying() {
+    flyInterval = setInterval(() => {
+      if (isStopped) return;
+      const maxX = window.innerWidth - dodger.offsetWidth - 20;
+      const maxY = window.innerHeight - dodger.offsetHeight - 20;
+      const randomX = Math.max(20, Math.random() * maxX);
+      const randomY = Math.max(20, Math.random() * maxY);
+      dodger.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }, 700); 
+  }
+
+  startFlying();
 
   stopBtn.addEventListener('click', () => { 
     isStopped = true; 
+    clearInterval(flyInterval); 
+    
     stopBtn.innerText = "5 Остановлена 😢"; 
     stopBtn.disabled = true; 
     
+    // ВОЗВРАЩАЕМ КЛИКАБЕЛЬНОСТЬ
+    dodger.style.pointerEvents = 'auto';
+    dodger.style.cursor = 'pointer';
+
     const rect = dodger.getBoundingClientRect(); 
     dodger.style.transition = "transform 1s ease-out"; 
+    
     const centerX = (window.innerWidth / 2) - (rect.width / 2); 
     const topY = 20;
     dodger.style.transform = `translate(${centerX}px, ${topY}px)`; 
-    dodger.style.cursor = "default"; 
 
     setTimeout(() => {
       img5.style.display = 'block';
