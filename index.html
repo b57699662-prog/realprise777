@@ -24,7 +24,7 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  /* Пятерка: добавил pointer-events: none; чтобы её нельзя было кликнуть, пока она летает */
+  /* Пятерка: мега-быстрая анимация (0.15s) */
   .run-away-5 { 
     position: fixed; 
     height: 80px; 
@@ -36,8 +36,8 @@
     border-radius: 40px; 
     background: rgba(0, 0, 0, 0.7); 
     box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); 
-    pointer-events: none; /* БЛОКИРУЕТ КЛИКИ И КУРСОР */
-    transition: transform 0.6s ease-in-out; 
+    pointer-events: none; 
+    transition: transform 0.15s linear; /* МЕГА-СКОРОСТЬ СКОЛЬЖЕНИЯ */
     z-index: 999; 
     user-select: none; 
     top: 0; 
@@ -92,6 +92,7 @@
   let flyInterval;
 
   function startFlying() {
+    // МЕГА-СКОРОСТЬ: координаты меняются каждые 0.15 секунды (150 мс)
     flyInterval = setInterval(() => {
       if (isStopped) return;
       const maxX = window.innerWidth - dodger.offsetWidth - 20;
@@ -99,7 +100,7 @@
       const randomX = Math.max(20, Math.random() * maxX);
       const randomY = Math.max(20, Math.random() * maxY);
       dodger.style.transform = `translate(${randomX}px, ${randomY}px)`;
-    }, 700); 
+    }, 150); 
   }
 
   startFlying();
@@ -111,7 +112,6 @@
     stopBtn.innerText = "5 Остановлена 😢"; 
     stopBtn.disabled = true; 
     
-    // ВОЗВРАЩАЕМ КЛИКАБЕЛЬНОСТЬ
     dodger.style.pointerEvents = 'auto';
     dodger.style.cursor = 'pointer';
 
