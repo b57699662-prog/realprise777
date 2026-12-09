@@ -7,39 +7,47 @@
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; position: relative; padding-bottom: 40px; }
   .snow { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(3px 3px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(4px 4px at 50px 160px, #fff, rgba(0,0,0,0)), radial-gradient(3px 3px at 90px 40px, #fff, rgba(0,0,0,0)), radial-gradient(4px 4px at 130px 80px, #fff, rgba(0,0,0,0)); background-repeat: repeat; background-size: 200px 200px; animation: snow 10s linear infinite; z-index: -1; opacity: 0.8; }
   @keyframes snow { 0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px; } }
-  h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 10px; font-size: 36px; text-align: center; z-index: 1; }
-  .stop-btn { margin-bottom: 20px; padding: 10px 20px; font-size: 16px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 10px rgba(255, 71, 87, 0.5); }
+  
+  h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 15px; font-size: 40px; text-align: center; z-index: 1; }
+  
+  .stop-btn { margin-bottom: 25px; padding: 12px 25px; font-size: 18px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 10px rgba(255, 71, 87, 0.5); }
   .stop-btn:hover { background: #ff6b81; transform: scale(1.05); }
   .stop-btn:disabled { background: #555; cursor: not-allowed; box-shadow: none; transform: none; }
-  .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 800px; }
-  .num { width: 120px; height: 120px; display: flex; justify-content: center; align-items: center; border: 3px solid #ffd700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); border-radius: 20px; text-decoration: none; transition: 0.3s; overflow: hidden; background: #fff; position: relative; }
+  
+  .container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 1000px; }
+  
+  /* Увеличенные карточки (было 120px, стало 160px) */
+  .num { width: 160px; height: 160px; display: flex; justify-content: center; align-items: center; border: 4px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); border-radius: 25px; text-decoration: none; transition: 0.3s; overflow: hidden; background: #fff; position: relative; }
   .num img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
-  .num:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); border-color: #fff; }
-  .num.clicked { border-color: #555; box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+  .num:hover { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 35px rgba(255, 215, 0, 0.9); border-color: #fff; }
+  
+  .num.clicked { border-color: #555; box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
-  .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 6px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 10px #ff4757; }
+  .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  .run-away-5 { position: fixed; height: 60px; padding: 0 20px; display: flex; align-items: center; gap: 10px; border: 3px solid #ffd700; border-radius: 30px; background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); cursor: pointer; transition: transform 0.3s ease-out; z-index: 999; user-select: none; top: 0; left: 0; transform: translate(60vw, 60vh); white-space: nowrap; }
-  .five-num { font-size: 36px; font-weight: bold; color: #ffd700; line-height: 1; }
-  .warning-text { font-size: 16px; font-weight: bold; color: #ff4757; text-transform: uppercase; text-shadow: 0 0 5px rgba(255, 71, 87, 0.5); }
+  /* Увеличенная убегающая пятерка (было height: 60px, font 36px) */
+  .run-away-5 { position: fixed; height: 80px; padding: 0 30px; display: flex; align-items: center; gap: 15px; border: 4px solid #ffd700; border-radius: 40px; background: rgba(0, 0, 0, 0.7); box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); cursor: pointer; transition: transform 0.3s ease-out; z-index: 999; user-select: none; top: 0; left: 0; transform: translate(60vw, 60vh); white-space: nowrap; }
+  .five-num { font-size: 48px; font-weight: bold; color: #ffd700; line-height: 1; }
+  .warning-text { font-size: 20px; font-weight: bold; color: #ff4757; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 71, 87, 0.6); }
   
-  /* --- СТИЛЬ ДЛЯ 5-й КАРТИНКИ (Изначально скрыта) --- */
+  /* Увеличенная 5-я картинка (было 120px) */
   #image-5 {
     display: none;
     position: fixed;
-    top: 80px; /* Появится прямо под остановленной пятеркой */
+    top: 120px; /* Чуть ниже, так как пятерка стала больше */
     left: 50%;
     transform: translateX(-50%) scale(0);
     opacity: 0;
     transition: all 0.5s ease-out;
-    width: 120px;
-    border: 3px solid #ffd700;
-    border-radius: 20px;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    width: 160px; /* Теперь как остальные карточки */
+    border: 4px solid #ffd700;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
     z-index: 998;
   }
 
-  .bottom-gif { margin-top: 30px; max-width: 350px; width: 90%; border-radius: 15px; border: 3px solid #fff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); z-index: 1; }
+  /* Увеличенная гифка с Питером (было 350px, стало 500px) */
+  .bottom-gif { margin-top: 40px; max-width: 500px; width: 90%; border-radius: 15px; border: 4px solid #fff; box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); z-index: 1; }
 </style>
 </head>
 <body>
@@ -60,7 +68,7 @@
   <span class="warning-text">Дорого! 😱</span>
 </div>
 
-<!-- Скрытая 5-я картинка (Внимание: я использую твое название 5.jpg.webp) -->
+<!-- Картинка пятерки (используется твое название 5.jpg.webp) -->
 <img id="image-5" src="5.jpg.webp" alt="Подарок 5">
 
 <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
@@ -83,11 +91,11 @@
     const dodgerY = rect.top + rect.height / 2; 
     const distance = Math.hypot(e.clientX - dodgerX, e.clientY - dodgerY); 
     
-    if (distance < 160) { 
+    if (distance < 180) { /* Немного увеличил радиус реакции, так как она сама стала больше */
       isMoving = true; 
       let angle = Math.atan2(dodgerY - e.clientY, dodgerX - e.clientX); 
       angle += (Math.random() - 0.5) * 1.5; 
-      const slideDist = 300 + Math.random() * 200; 
+      const slideDist = 350 + Math.random() * 200; 
       let newX = dodgerX + Math.cos(angle) * slideDist - rect.width / 2; 
       let newY = dodgerY + Math.sin(angle) * slideDist - rect.height / 2; 
       const padding = 20; 
@@ -121,23 +129,21 @@
     const rect = dodger.getBoundingClientRect(); 
     dodger.style.transition = "transform 1s ease-out"; 
     const centerX = (window.innerWidth / 2) - (rect.width / 2); 
-    const topY = 10; 
+    const topY = 20; /* Опустил чуть ниже, так как она стала выше */
     dodger.style.transform = `translate(${centerX}px, ${topY}px)`; 
     dodger.style.cursor = "default"; 
 
-    // Показываем 5-ю картинку с задержкой, когда пятерка уже долетит
     setTimeout(() => {
       img5.style.display = 'block';
-      // Небольшая задержка для срабатывания анимации CSS
       setTimeout(() => {
         img5.style.opacity = '1';
         img5.style.transform = 'translateX(-50%) scale(1)';
       }, 50);
-    }, 800); // 800мс - это пока пятерка летит наверх
+    }, 800); 
   });
 
   function showRTX() { 
-    if(!isStopped) return; // Показываем RTX только если она остановлена (чтобы случайно не кликнуть)
+    if(!isStopped) return; 
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
     newWindow.document.write(`<html><head><title>RTX 3060</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 20vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00ff00; }</style></head><body><h1>RTX 3060</h1></body></html>`); 
