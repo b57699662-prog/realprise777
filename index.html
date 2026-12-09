@@ -16,7 +16,6 @@
   
   .container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 1000px; }
   
-  /* Увеличенные карточки (было 120px, стало 160px) */
   .num { width: 160px; height: 160px; display: flex; justify-content: center; align-items: center; border: 4px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); border-radius: 25px; text-decoration: none; transition: 0.3s; overflow: hidden; background: #fff; position: relative; }
   .num img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
   .num:hover { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 35px rgba(255, 215, 0, 0.9); border-color: #fff; }
@@ -25,28 +24,12 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  /* Увеличенная убегающая пятерка (было height: 60px, font 36px) */
   .run-away-5 { position: fixed; height: 80px; padding: 0 30px; display: flex; align-items: center; gap: 15px; border: 4px solid #ffd700; border-radius: 40px; background: rgba(0, 0, 0, 0.7); box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); cursor: pointer; transition: transform 0.3s ease-out; z-index: 999; user-select: none; top: 0; left: 0; transform: translate(60vw, 60vh); white-space: nowrap; }
   .five-num { font-size: 48px; font-weight: bold; color: #ffd700; line-height: 1; }
   .warning-text { font-size: 20px; font-weight: bold; color: #ff4757; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 71, 87, 0.6); }
   
-  /* Увеличенная 5-я картинка (было 120px) */
-  #image-5 {
-    display: none;
-    position: fixed;
-    top: 120px; /* Чуть ниже, так как пятерка стала больше */
-    left: 50%;
-    transform: translateX(-50%) scale(0);
-    opacity: 0;
-    transition: all 0.5s ease-out;
-    width: 160px; /* Теперь как остальные карточки */
-    border: 4px solid #ffd700;
-    border-radius: 25px;
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
-    z-index: 998;
-  }
+  #image-5 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s ease-out; width: 160px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 998; }
 
-  /* Увеличенная гифка с Питером (было 350px, стало 500px) */
   .bottom-gif { margin-top: 40px; max-width: 500px; width: 90%; border-radius: 15px; border: 4px solid #fff; box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); z-index: 1; }
 </style>
 </head>
@@ -57,10 +40,18 @@
 <button id="stop-btn" class="stop-btn">🛑 Остановить 5</button>
 
 <div class="container">
-  <a id="item-1" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
-  <a id="item-2" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
-  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
-  <a id="item-4" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-4')"><img src="4.jpg" alt="4"></a>
+  <!-- ССЫЛКИ ПЕРЕМЕШАНЫ! -->
+  <!-- 1: Геймпад -->
+  <a id="item-1" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
+  
+  <!-- 2: Коврик -->
+  <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
+  
+  <!-- 3: Клавиатура -->
+  <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
+  
+  <!-- 4: Блок питания -->
+  <a id="item-4" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-4')"><img src="4.jpg" alt="4"></a>
 </div>
 
 <div class="run-away-5" id="dodger" onclick="showRTX()">
@@ -68,7 +59,6 @@
   <span class="warning-text">Дорого! 😱</span>
 </div>
 
-<!-- Картинка пятерки (используется твое название 5.jpg.webp) -->
 <img id="image-5" src="5.jpg.webp" alt="Подарок 5">
 
 <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
@@ -91,7 +81,7 @@
     const dodgerY = rect.top + rect.height / 2; 
     const distance = Math.hypot(e.clientX - dodgerX, e.clientY - dodgerY); 
     
-    if (distance < 180) { /* Немного увеличил радиус реакции, так как она сама стала больше */
+    if (distance < 180) {
       isMoving = true; 
       let angle = Math.atan2(dodgerY - e.clientY, dodgerX - e.clientX); 
       angle += (Math.random() - 0.5) * 1.5; 
@@ -129,7 +119,7 @@
     const rect = dodger.getBoundingClientRect(); 
     dodger.style.transition = "transform 1s ease-out"; 
     const centerX = (window.innerWidth / 2) - (rect.width / 2); 
-    const topY = 20; /* Опустил чуть ниже, так как она стала выше */
+    const topY = 20;
     dodger.style.transform = `translate(${centerX}px, ${topY}px)`; 
     dodger.style.cursor = "default"; 
 
