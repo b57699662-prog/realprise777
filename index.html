@@ -24,7 +24,7 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  /* Пятерка: мега-быстрая анимация (0.15s) */
+  /* Пятерка-призрак: плавная прозрачность */
   .run-away-5 { 
     position: fixed; 
     height: 80px; 
@@ -37,13 +37,14 @@
     background: rgba(0, 0, 0, 0.7); 
     box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); 
     pointer-events: none; 
-    transition: transform 0.15s linear; /* МЕГА-СКОРОСТЬ СКОЛЬЖЕНИЯ */
+    transition: opacity 0.5s ease-in-out; /* Плавное исчезновение/появление */
     z-index: 999; 
     user-select: none; 
     top: 0; 
     left: 0; 
     transform: translate(50vw, 50vh); 
     white-space: nowrap; 
+    opacity: 1;
   }
   
   .five-num { font-size: 48px; font-weight: bold; color: #ffd700; line-height: 1; }
@@ -89,35 +90,53 @@
   const stopBtn = document.getElementById('stop-btn'); 
   const img5 = document.getElementById('image-5');
   let isStopped = false; 
-  let flyInterval;
+  let ghostInterval;
 
-  function startFlying() {
-    // МЕГА-СКОРОСТЬ: координаты меняются каждые 0.15 секунды (150 мс)
-    flyInterval = setInterval(() => {
+  function startGhosting() {
+    ghostInterval = setInterval(() => {
       if (isStopped) return;
+
+      // 1. Мгновенно перемещаем в случайную точку
       const maxX = window.innerWidth - dodger.offsetWidth - 20;
       const maxY = window.innerHeight - dodger.offsetHeight - 20;
       const randomX = Math.max(20, Math.random() * maxX);
       const randomY = Math.max(20, Math.random() * maxY);
+      
+      // Временно отключаем плавность перемещения, чтобы она не летела, а "прыгнула"
+      dodger.style.transition = 'none'; 
       dodger.style.transform = `translate(${randomX}px, ${randomY}px)`;
-    }, 150); 
+
+      // 2. Делаем её видимой
+      dodger.style.opacity = '1';
+
+      // 3. Через 0.8 секунды (почти секунда) прячем её
+      setTimeout(() => {
+        if (!isStopped) {
+          dodger.style.transition = 'opacity 0.5s ease-in-out';
+          dodger.style.opacity = '0'; // Исчезает
+        }
+      }, 800);
+
+    }, 1800); // Цикл: 0.8 сек висит + 1 сек невидима = 1.8 сек
   }
 
-  startFlying();
+  startGhosting();
 
   stopBtn.addEventListener('click', () => { 
     isStopped = true; 
-    clearInterval(flyInterval); 
+    clearInterval(ghostInterval); 
     
     stopBtn.innerText = "5 Остановлена 😢"; 
     stopBtn.disabled = true; 
     
+    // Возвращаем ей видимость и кликабельность
+    dodger.style.opacity = '1';
     dodger.style.pointerEvents = 'auto';
     dodger.style.cursor = 'pointer';
 
+    // Плавно летит наверх
+    dodger.style.transition = "transform 1s ease-out, opacity 0s"; 
     const rect = dodger.getBoundingClientRect(); 
-    dodger.style.transition = "transform 1s ease-out"; 
-    
     const centerX = (window.innerWidth / 2) - (rect.width / 2); 
     const topY = 20;
     dodger.style.transform = `translate(${centerX}px, ${topY}px)`; 
