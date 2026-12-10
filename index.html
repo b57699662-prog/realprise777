@@ -10,9 +10,9 @@
   
   h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 15px; font-size: 40px; text-align: center; z-index: 1; }
   
-  .stop-btn { margin-bottom: 25px; padding: 12px 25px; font-size: 18px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 10px rgba(255, 71, 87, 0.5); }
-  .stop-btn:hover { background: #ff6b81; transform: scale(1.05); }
-  .stop-btn:disabled { background: #555; cursor: not-allowed; box-shadow: none; transform: none; }
+  /* Стили для кнопок */
+  .action-btn { margin-bottom: 25px; padding: 15px 30px; font-size: 18px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 15px rgba(255, 71, 87, 0.7); }
+  .action-btn:hover { background: #ff6b81; transform: scale(1.05); }
   
   .container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 1000px; }
   
@@ -24,10 +24,30 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  .run-away-5 { position: fixed; height: 80px; padding: 0 30px; display: flex; align-items: center; gap: 15px; border: 4px solid #ffd700; border-radius: 40px; background: rgba(0, 0, 0, 0.7); box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); pointer-events: none; transition: opacity 0.5s ease-in-out; z-index: 999; user-select: none; top: 0; left: 0; transform: translate(50vw, 50vh); white-space: nowrap; opacity: 1; }
+  /* Пятерка (теперь скрыта по умолчанию и появляется только по кнопке) */
+  .run-away-5 { 
+    display: none; /* Скрыта изначально */
+    position: fixed; 
+    height: 80px; 
+    padding: 0 30px; 
+    align-items: center; 
+    gap: 15px; 
+    border: 4px solid #ffd700; 
+    border-radius: 40px; 
+    background: rgba(0, 0, 0, 0.7); 
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); 
+    transition: all 0.8s ease-out; 
+    z-index: 999; 
+    user-select: none; 
+    top: 0; left: 0; 
+    white-space: nowrap; 
+    opacity: 0;
+    transform: translate(50vw, -100px); /* Изначально прячется за верхним краем */
+  }
   .five-num { font-size: 48px; font-weight: bold; color: #ffd700; line-height: 1; }
   .warning-text { font-size: 20px; font-weight: bold; color: #ff4757; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 71, 87, 0.6); }
   
+  /* Картинка 5 (тоже скрыта) */
   #image-5 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s ease-out; width: 160px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 998; }
 
   .bottom-gif { margin-top: 40px; max-width: 500px; width: 90%; border-radius: 15px; border: 4px solid #fff; box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); z-index: 1; }
@@ -37,88 +57,87 @@
 
 <div class="snow"></div>
 <h1>🎉 Выбери Мне Подарок ✨</h1>
-<button id="stop-btn" class="stop-btn">🛑 Остановить 5</button>
+
+<!-- Новая кнопка для показа 5-ки -->
+<button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
+  <!-- ССЫЛКИ ПЕРЕМЕШАНЫ! -->
   <a id="item-1" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
   
   <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
   
   <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
   
-  <!-- ВОТ ТУТ ИЗМЕНЕНИЕ: Картинка теперь 2.jpg, а не 4.jpg -->
+  <!-- Картинка 2-ки -->
   <a id="item-4" class="num" href="https://www.ozon.ru/category/seasonic650/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
 </div>
 
+<!-- Скрытая пятерка -->
 <div class="run-away-5" id="dodger" onclick="showRTX()">
   <span class="five-num">5</span>
   <span class="warning-text">Дорого! 😱</span>
 </div>
 
+<!-- Скрытая картинка пятерки -->
 <img id="image-5" src="5.jpg.webp" alt="Подарок 5">
+
 <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 
 <script>
   localStorage.clear();
-  function toggleStrike(id) { const el = document.getElementById(id); if (el.classList.contains('clicked')) { el.classList.remove('clicked'); localStorage.removeItem(id); } else { el.classList.add('clicked'); localStorage.setItem(id, 'true'); } }
-  window.onload = function() { const items = ['item-1', 'item-2', 'item-3', 'item-4']; items.forEach(id => { if (localStorage.getItem(id) === 'true') { document.getElementById(id).classList.add('clicked'); } }); };
   
-  const dodger = document.getElementById('dodger'); 
-  const stopBtn = document.getElementById('stop-btn'); 
-  const img5 = document.getElementById('image-5');
-  let isStopped = false; 
-  let ghostInterval;
-
-  function startGhosting() {
-    ghostInterval = setInterval(() => {
-      if (isStopped) return;
-      const maxX = window.innerWidth - dodger.offsetWidth - 20;
-      const maxY = window.innerHeight - dodger.offsetHeight - 20;
-      const randomX = Math.max(20, Math.random() * maxX);
-      const randomY = Math.max(20, Math.random() * maxY);
-      
-      dodger.style.transition = 'none'; 
-      dodger.style.transform = `translate(${randomX}px, ${randomY}px)`;
-      dodger.style.opacity = '1';
-
-      setTimeout(() => {
-        if (!isStopped) {
-          dodger.style.transition = 'opacity 0.5s ease-in-out';
-          dodger.style.opacity = '0';
-        }
-      }, 800);
-    }, 1800); 
+  function toggleStrike(id) { 
+    const el = document.getElementById(id); 
+    if (el.classList.contains('clicked')) { 
+      el.classList.remove('clicked'); localStorage.removeItem(id); 
+    } else { 
+      el.classList.add('clicked'); localStorage.setItem(id, 'true'); 
+    } 
   }
+  
+  window.onload = function() { 
+    const items = ['item-1', 'item-2', 'item-3', 'item-4']; 
+    items.forEach(id => { 
+      if (localStorage.getItem(id) === 'true') { 
+        document.getElementById(id).classList.add('clicked'); 
+      } 
+    }); 
+  };
 
-  startGhosting();
+  const expensiveBtn = document.getElementById('expensive-btn');
+  const dodger = document.getElementById('dodger'); 
+  const img5 = document.getElementById('image-5');
 
-  stopBtn.addEventListener('click', () => { 
-    isStopped = true; 
-    clearInterval(ghostInterval); 
-    stopBtn.innerText = "5 Остановлена 😢"; 
-    stopBtn.disabled = true; 
+  // Логика появления "Самого дорогого подарка"
+  expensiveBtn.addEventListener('click', () => {
+    // 1. Скрываем кнопку
+    expensiveBtn.style.display = 'none';
+
+    // 2. Показываем пятерку, вычисляем её центр для ровной установки наверху
+    dodger.style.display = 'flex';
     
-    dodger.style.opacity = '1';
-    dodger.style.pointerEvents = 'auto';
-    dodger.style.cursor = 'pointer';
+    setTimeout(() => {
+      dodger.style.opacity = '1';
+      const centerX = (window.innerWidth / 2) - (dodger.offsetWidth / 2); 
+      const topY = 20;
+      dodger.style.transform = `translate(${centerX}px, ${topY}px)`;
+      dodger.style.pointerEvents = 'auto'; // Теперь на нее можно кликать
+      dodger.style.cursor = 'pointer';
+    }, 50); // Небольшая задержка, чтобы браузер понял, что display сменился
 
-    dodger.style.transition = "transform 1s ease-out, opacity 0s"; 
-    const rect = dodger.getBoundingClientRect(); 
-    const centerX = (window.innerWidth / 2) - (rect.width / 2); 
-    const topY = 20;
-    dodger.style.transform = `translate(${centerX}px, ${topY}px)`; 
-
+    // 3. Показываем картинку 5
     setTimeout(() => {
       img5.style.display = 'block';
       setTimeout(() => {
         img5.style.opacity = '1';
         img5.style.transform = 'translateX(-50%) scale(1)';
       }, 50);
-    }, 800); 
+    }, 600); // Картинка выезжает чуть позже пятерки
   });
 
+  // Пасхалка RTX 3060 при клике на пятерку
   function showRTX() { 
-    if(!isStopped) return; 
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
     newWindow.document.write(`<html><head><title>RTX 3060</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 20vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00ff00; }</style></head><body><h1>RTX 3060</h1></body></html>`); 
