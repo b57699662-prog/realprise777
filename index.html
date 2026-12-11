@@ -11,7 +11,6 @@
     flex-direction: column; 
     justify-content: center; 
     align-items: center; 
-    /* Сделал фон более зимним и глубоким */
     background: linear-gradient(to bottom, #06111a, #0f2027, #203a43); 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
     overflow: hidden; 
@@ -19,11 +18,10 @@
     padding-bottom: 40px; 
   }
 
-  /* --- УЛУЧШЕННЫЙ СНЕГ --- */
+  /* --- УЛУЧШЕННЫЙ И БЫСТРЫЙ СНЕГ --- */
   .snow { 
     position: absolute; 
     top: 0; left: 0; right: 0; bottom: 0; 
-    /* Добавил 10 слоев снежинок разного размера */
     background-image: 
       radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)),
       radial-gradient(5px 5px at 40px 70px, #fff, rgba(0,0,0,0)),
@@ -37,7 +35,6 @@
       radial-gradient(4px 4px at 180px 60px, #fff, rgba(0,0,0,0));
     background-repeat: repeat; 
     background-size: 200px 200px; 
-    /* Ускорил падение снега с 10s до 3s */
     animation: snow 3s linear infinite; 
     z-index: -1; 
     opacity: 0.9; 
@@ -66,21 +63,28 @@
   #image-5 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 999; cursor: pointer; }
   #image-5:hover { transform: translateX(-50%) scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
 
-  /* ВЕРНУЛ ПИТЕРУ НОРМАЛЬНЫЙ ВИД (с рамкой, но без прозрачности) */
+  /* --- ОБРЕЗАЕМ ЧЕРНЫЙ ФОН У ПИТЕРА --- */
+  .peter-wrapper {
+    margin-top: 40px;
+    width: 500px;
+    max-width: 90%;
+    height: 300px; /* Фиксируем высоту, чтобы отрезать верх и низ */
+    border: 4px solid #ffd700; /* Золотая рамка */
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    background: #000; /* Фон под гифкой */
+  }
+
   .bottom-gif { 
-    margin-top: 40px; 
-    max-width: 500px; 
-    width: 90%; 
-    border-radius: 15px; 
-    
-    /* Вернул белую рамку и свечение */
-    border: 4px solid #fff; 
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4); 
-    
-    /* Добавил тень, чтобы он выделялся на фоне */
-    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.6));
-    
-    z-index: 1; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Эта штука масштабирует гифку и обрезает черные края */
+    transform: scale(1.15); /* Чуть приближаем Питера */
   }
 </style>
 </head>
@@ -100,7 +104,10 @@
 
 <img id="image-5" src="5.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
 
-<img src="peter.gif" alt="Питер пишет" class="bottom-gif">
+<!-- Питер засунут в рамку, которая обрезает черные полосы -->
+<div class="peter-wrapper">
+  <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
+</div>
 
 <script>
   localStorage.clear();
