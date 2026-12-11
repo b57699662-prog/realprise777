@@ -26,7 +26,25 @@
   #image-5 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 999; cursor: pointer; }
   #image-5:hover { transform: translateX(-50%) scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
 
-  .bottom-gif { margin-top: 40px; max-width: 500px; width: 90%; border-radius: 15px; border: 4px solid #fff; box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); z-index: 1; }
+  /* ВОТ ТУТ ИСПРАВЛЕНИЕ ДЛЯ ПИТЕРА */
+  .bottom-gif { 
+    margin-top: 40px; 
+    max-width: 500px; 
+    width: 90%; 
+    border-radius: 15px; 
+    
+    /* Убрали белую рамку и свечение */
+    /* border: 4px solid #fff; */
+    /* box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); */
+    
+    /* Магия: черный фон гифки становится прозрачным */
+    mix-blend-mode: screen;
+    
+    /* Добавил легкую тень самому Питеру, чтобы он не висел в воздухе */
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.6));
+    
+    z-index: 1; 
+  }
 </style>
 </head>
 <body>
@@ -40,14 +58,12 @@
   <a id="item-1" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
   <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
   <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
-  
-  <!-- 4: Карточка с блоком питания -->
   <div id="item-4" class="num" onclick="toggleStrike('item-4'); showARDOR();"><img src="2.jpg" alt="4"></div>
 </div>
 
-<!-- Скрытая картинка -->
 <img id="image-5" src="5.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
 
+<!-- Питер -->
 <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 
 <script>
@@ -77,8 +93,6 @@
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
     
-    // ВОТ ЗДЕСЬ ВКЛЮЧАЕТСЯ ЗВУК
-    // Ссылку можно заменить на любую другую (mp3/wav) или на локальный файл "sound.mp3"
     const audio = new Audio('sound.mp3');
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
