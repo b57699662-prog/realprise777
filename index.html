@@ -37,20 +37,15 @@
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <!-- 1 -->
   <a id="item-1" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
-  
-  <!-- 2 -->
   <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
-  
-  <!-- 3 -->
   <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
   
-  <!-- 4: УБРАЛИ ССЫЛКУ, ТЕПЕРЬ ЭТО ПРОСТО КАРТИНКА С ВЫЗОВОМ ФУНКЦИИ showARDOR() -->
+  <!-- 4: Карточка с блоком питания -->
   <div id="item-4" class="num" onclick="toggleStrike('item-4'); showARDOR();"><img src="2.jpg" alt="4"></div>
 </div>
 
-<!-- Скрытая картинка для "Самого дорогого подарка" -->
+<!-- Скрытая картинка -->
 <img id="image-5" src="5.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
 
 <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
@@ -81,6 +76,12 @@
 
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
+    
+    // ВОТ ЗДЕСЬ ВКЛЮЧАЕТСЯ ЗВУК
+    // Ссылку можно заменить на любую другую (mp3/wav) или на локальный файл "sound.mp3"
+    const audio = new Audio('sound.mp3');
+    audio.play().catch(e => console.log("Звук заблокирован браузером"));
+
     img5.style.display = 'block';
     setTimeout(() => {
       img5.style.opacity = '1';
@@ -88,7 +89,6 @@
     }, 50); 
   });
 
-  // Пасхалка RTX 3060 (для картинки 5)
   function showRTX() { 
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
@@ -96,27 +96,16 @@
     newWindow.document.close(); 
   }
 
-  // НОВАЯ ПАСХАЛКА ДЛЯ БЛОКА ПИТАНИЯ (для карточки 4)
   function showARDOR() {
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
-    
-    // Текст длинный, поэтому размер шрифта 8vw (чтобы влезло) и добавил перенос строки <br>
     newWindow.document.write(`
       <html>
         <head>
           <title>ARDOR GAMING ORIGIN 650WGF</title>
           <style>
             body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; padding: 20px; }
-            h1 { 
-              font-size: 8vw; 
-              font-family: 'Arial', sans-serif; 
-              font-weight: bold; 
-              text-align: center; 
-              text-transform: uppercase; 
-              text-shadow: 0 0 20px #ff4500; /* Оранжевое свечение, как у ARDOR */
-              line-height: 1.2;
-            }
+            h1 { font-size: 8vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #ff4500; line-height: 1.2; }
           </style>
         </head>
         <body>
