@@ -13,14 +13,16 @@
     align-items: center; 
     background: linear-gradient(to bottom, #06111a, #0f2027, #203a43); 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-    overflow: hidden; 
+    overflow-y: auto; /* Разрешаем прокрутку, если экран маленький */
+    overflow-x: hidden;
     position: relative; 
     padding-bottom: 40px; 
+    padding-top: 40px; /* Добавили отступ сверху */
   }
 
   /* --- БЫСТРЫЙ СНЕГ --- */
   .snow { 
-    position: absolute; 
+    position: fixed; /* Снег теперь фиксирован, чтобы не дергался при прокрутке */
     top: 0; left: 0; right: 0; bottom: 0; 
     background-image: 
       radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)),
@@ -45,26 +47,8 @@
     100% { background-position: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px; } 
   }
   
-  h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 15px; font-size: 40px; text-align: center; z-index: 1; }
+  h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 10px; margin-bottom: 15px; font-size: 40px; text-align: center; z-index: 1; }
   
-  .music-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    color: #fff;
-    background: rgba(0, 0, 0, 0.7);
-    border: 2px solid #ffd700;
-    border-radius: 10px;
-    cursor: pointer;
-    z-index: 10000;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-    transition: 0.3s;
-  }
-  .music-btn:hover { background: rgba(255, 215, 0, 0.2); transform: scale(1.05); }
-
   .action-btn { margin-bottom: 25px; padding: 15px 30px; font-size: 18px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 15px rgba(255, 71, 87, 0.7); }
   .action-btn:hover { background: #ff6b81; transform: scale(1.05); }
   
@@ -83,8 +67,25 @@
   #image-6 { width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); cursor: pointer; transition: transform 0.3s; }
   #image-6:hover { transform: scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
 
-  .peter-wrapper { margin-top: 40px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
+  .peter-wrapper { margin-top: 20px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
   .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+
+  /* --- КНОПКА МУЗЫКИ (ТЕПЕРЬ ВНИЗУ) --- */
+  .music-btn {
+    margin-top: 20px; /* Отступ от Питера */
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 10000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    transition: 0.3s;
+  }
+  .music-btn:hover { background: rgba(255, 215, 0, 0.2); transform: scale(1.05); }
 </style>
 </head>
 <body>
@@ -92,8 +93,6 @@
 <audio id="bg-music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
-
-<button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <div class="snow"></div>
 <h1>🎉 Выбери Мне Подарок ✨</h1>
@@ -116,6 +115,9 @@
 <div class="peter-wrapper">
   <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 </div>
+
+<!-- КНОПКА МУЗЫКИ ПЕРЕНЕСЕНА СЮДА -->
+<button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <script>
   localStorage.clear();
@@ -146,7 +148,7 @@
 
   function startMusicWithFade() {
     if (isMusicPlaying) return;
-    bgMusic.volume = 0; // Начинаем с нулевой громкости
+    bgMusic.volume = 0; 
     
     bgMusic.play().then(() => {
       isMusicPlaying = true;
@@ -155,14 +157,13 @@
       let vol = 0;
       clearInterval(fadeInterval); 
       fadeInterval = setInterval(() => {
-        // ВОТ ТУТ НАСТРОЙКА ГРОМКОСТИ (0.15 = 15%)
         if (vol < 0.15) { 
           vol += 0.01; 
           bgMusic.volume = Math.min(vol, 0.15); 
         } else {
           clearInterval(fadeInterval);
         }
-      }, 150); // Прибавляем каждые 0.15 секунды
+      }, 150); 
       
     }).catch(e => console.log("Автоплей заблокирован браузером"));
   }
