@@ -18,7 +18,7 @@
     padding-bottom: 40px; 
   }
 
-  /* --- УЛУЧШЕННЫЙ И БЫСТРЫЙ СНЕГ --- */
+  /* --- БЫСТРЫЙ СНЕГ --- */
   .snow { 
     position: absolute; 
     top: 0; left: 0; right: 0; bottom: 0; 
@@ -60,16 +60,17 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  #image-5 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 999; cursor: pointer; }
-  #image-5:hover { transform: translateX(-50%) scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
+  /* Скрытая 6-я картинка */
+  #image-6 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 999; cursor: pointer; }
+  #image-6:hover { transform: translateX(-50%) scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
 
-  /* --- ОБРЕЗАЕМ ЧЕРНЫЙ ФОН У ПИТЕРА --- */
+  /* Питер в рамке */
   .peter-wrapper {
     margin-top: 40px;
     width: 500px;
     max-width: 90%;
-    height: 300px; /* Фиксируем высоту, чтобы отрезать верх и низ */
-    border: 4px solid #ffd700; /* Золотая рамка */
+    height: 300px; 
+    border: 4px solid #ffd700; 
     border-radius: 20px;
     box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
     overflow: hidden;
@@ -77,15 +78,9 @@
     justify-content: center;
     align-items: center;
     z-index: 1;
-    background: #000; /* Фон под гифкой */
+    background: #000; 
   }
-
-  .bottom-gif { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; /* Эта штука масштабирует гифку и обрезает черные края */
-    transform: scale(1.15); /* Чуть приближаем Питера */
-  }
+  .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); }
 </style>
 </head>
 <body>
@@ -100,11 +95,14 @@
   <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
   <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
   <div id="item-4" class="num" onclick="toggleStrike('item-4'); showARDOR();"><img src="2.jpg" alt="4"></div>
+  
+  <!-- НОВАЯ 5-Я КАРТОЧКА С МИКРОФОНОМ -->
+  <a id="item-5" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
 </div>
 
-<img id="image-5" src="5.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
+<!-- Скрытая 6-я картинка (В коде я оставил твое название 5.jpg.webp, но логически это теперь 6) -->
+<img id="image-6" src="5.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
 
-<!-- Питер засунут в рамку, которая обрезает черные полосы -->
 <div class="peter-wrapper">
   <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 </div>
@@ -122,7 +120,8 @@
   }
   
   window.onload = function() { 
-    const items = ['item-1', 'item-2', 'item-3', 'item-4']; 
+    // Теперь проверяем 5 карточек
+    const items = ['item-1', 'item-2', 'item-3', 'item-4', 'item-5']; 
     items.forEach(id => { 
       if (localStorage.getItem(id) === 'true') { 
         document.getElementById(id).classList.add('clicked'); 
@@ -131,7 +130,7 @@
   };
 
   const expensiveBtn = document.getElementById('expensive-btn');
-  const img5 = document.getElementById('image-5');
+  const img6 = document.getElementById('image-6');
 
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
@@ -139,10 +138,10 @@
     const audio = new Audio('sound.mp3');
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
-    img5.style.display = 'block';
+    img6.style.display = 'block';
     setTimeout(() => {
-      img5.style.opacity = '1';
-      img5.style.transform = 'translateX(-50%) scale(1)';
+      img6.style.opacity = '1';
+      img6.style.transform = 'translateX(-50%) scale(1)';
     }, 50); 
   });
 
