@@ -89,12 +89,10 @@
 </head>
 <body>
 
-<!-- Плеер для фоновой музыки (loop = зациклено, volume="0" - старт с тишины) -->
 <audio id="bg-music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- Кнопка включения/выключения музыки -->
 <button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <div class="snow"></div>
@@ -149,43 +147,41 @@
   function startMusicWithFade() {
     if (isMusicPlaying) return;
     bgMusic.volume = 0; // Начинаем с нулевой громкости
+    
     bgMusic.play().then(() => {
       isMusicPlaying = true;
       musicBtn.innerText = "🔇 Выкл музыку";
       
-      // Плавно повышаем громкость
       let vol = 0;
-      clearInterval(fadeInterval); // Сбрасываем старый интервал, если был
+      clearInterval(fadeInterval); 
       fadeInterval = setInterval(() => {
-        if (vol < 0.5) { // Максимальная громкость 0.5 (50%)
-          vol += 0.02; // Шаг прибавления
-          bgMusic.volume = Math.min(vol, 0.5);
+        // ВОТ ТУТ НАСТРОЙКА ГРОМКОСТИ (0.15 = 15%)
+        if (vol < 0.15) { 
+          vol += 0.01; 
+          bgMusic.volume = Math.min(vol, 0.15); 
         } else {
           clearInterval(fadeInterval);
         }
-      }, 100); // Прибавляем каждые 0.1 секунды
+      }, 150); // Прибавляем каждые 0.15 секунды
       
     }).catch(e => console.log("Автоплей заблокирован браузером"));
   }
 
-  // Пытаемся запустить сразу при загрузке (вдруг браузер разрешит)
   startMusicWithFade();
 
-  // Если браузер заблокировал, включаем при первом клике в любом месте
   document.body.addEventListener('click', () => {
     if (!isMusicPlaying) {
       startMusicWithFade();
     }
   }, { once: true });
 
-  // Кнопка вкл/выкл
   musicBtn.addEventListener('click', (e) => {
     e.stopPropagation(); 
     if (bgMusic.paused) {
       startMusicWithFade();
     } else {
       bgMusic.pause();
-      clearInterval(fadeInterval); // Останавливаем нарастание громкости
+      clearInterval(fadeInterval); 
       musicBtn.innerText = "🔊 Вкл музыку";
       isMusicPlaying = false;
     }
@@ -197,7 +193,6 @@
 
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
-    
     const audio = new Audio('sound.mp3');
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
