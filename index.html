@@ -47,6 +47,25 @@
   
   h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 15px; font-size: 40px; text-align: center; z-index: 1; }
   
+  /* --- КНОПКА МУЗЫКИ --- */
+  .music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 10000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    transition: 0.3s;
+  }
+  .music-btn:hover { background: rgba(255, 215, 0, 0.2); transform: scale(1.05); }
+
   .action-btn { margin-bottom: 25px; padding: 15px 30px; font-size: 18px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 15px rgba(255, 71, 87, 0.7); }
   .action-btn:hover { background: #ff6b81; transform: scale(1.05); }
   
@@ -60,68 +79,24 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  /* --- КОНТЕЙНЕР ДЛЯ САМОГО ДОРОГОГО ПОДАРКА --- */
-  #secret-gift-container { 
-    display: none; 
-    position: fixed; 
-    top: 80px; /* Чуть выше, чтобы влез заголовок */
-    left: 50%; 
-    transform: translateX(-50%) scale(0); 
-    opacity: 0; 
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-    z-index: 999; 
-    text-align: center;
-    flex-direction: column;
-    align-items: center;
-  }
+  #secret-gift-container { display: none; position: fixed; top: 80px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 999; text-align: center; flex-direction: column; align-items: center; }
+  #secret-gift-title { color: #ffd700; font-size: 28px; font-weight: bold; text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+  #image-6 { width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); cursor: pointer; transition: transform 0.3s; }
+  #image-6:hover { transform: scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
 
-  /* Заголовок над птичкой */
-  #secret-gift-title {
-    color: #ffd700;
-    font-size: 28px;
-    font-weight: bold;
-    text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
-
-  /* Сама картинка с птичкой */
-  #image-6 { 
-    width: 200px; 
-    border: 4px solid #ffd700; 
-    border-radius: 25px; 
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); 
-    cursor: pointer; 
-    transition: transform 0.3s;
-  }
-  
-  #image-6:hover { 
-    transform: scale(1.1); 
-    box-shadow: 0 0 45px rgba(255, 215, 0, 1); 
-    border-color: #fff; 
-  }
-
-  /* Питер в рамке */
-  .peter-wrapper {
-    margin-top: 40px;
-    width: 500px;
-    max-width: 90%;
-    height: 300px; 
-    border: 4px solid #ffd700; 
-    border-radius: 20px;
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1;
-    background: #000; 
-  }
+  .peter-wrapper { margin-top: 40px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
   .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
 </style>
 </head>
 <body>
+
+<!-- Плеер для фоновой музыки (loop = зациклено) -->
+<audio id="bg-music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Кнопка включения/выключения музыки -->
+<button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <div class="snow"></div>
 <h1>🎉 Выбери Мне Подарок ✨</h1>
@@ -129,24 +104,13 @@
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <!-- ССЫЛКИ ПЕРЕМЕШАНЫ! -->
-  <!-- item-1: теперь ведет на Блок Питания (ARDOR) -->
   <div id="item-1" class="num" onclick="toggleStrike('item-1'); showARDOR();"><img src="1.jpg" alt="1"></div>
-  
-  <!-- item-2: теперь ведет на Геймпад -->
   <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
-  
-  <!-- item-3: теперь ведет на Коврик -->
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
-  
-  <!-- item-4: теперь ведет на Микрофон -->
   <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
-  
-  <!-- item-5: теперь ведет на Клавиатуру -->
   <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
 </div>
 
-<!-- Скрытый блок с заголовком и картинкой -->
 <div id="secret-gift-container">
   <div id="secret-gift-title">Самый Дорогой Подарок</div>
   <img id="image-6" src="6.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
@@ -177,6 +141,35 @@
     }); 
   };
 
+  // --- ЛОГИКА МУЗЫКИ ---
+  const bgMusic = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-toggle');
+  let isMusicPlaying = false;
+
+  // Включаем музыку при первом клике в любом месте (обход блокировки браузера)
+  document.body.addEventListener('click', () => {
+    if (!isMusicPlaying) {
+      bgMusic.volume = 0.5; // Громкость 50%
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicBtn.innerText = "🔇 Выкл музыку";
+      }).catch(e => console.log("Автоплей заблокирован"));
+    }
+  }, { once: true });
+
+  // Кнопка вкл/выкл
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Чтобы клик по кнопке не дублировался
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.innerText = "🔇 Выкл музыку";
+    } else {
+      bgMusic.pause();
+      musicBtn.innerText = "🔊 Вкл музыку";
+    }
+  });
+
+  // --- ОСТАЛЬНАЯ ЛОГИКА ---
   const expensiveBtn = document.getElementById('expensive-btn');
   const secretContainer = document.getElementById('secret-gift-container');
 
@@ -186,7 +179,6 @@
     const audio = new Audio('sound.mp3');
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
-    // Показываем весь контейнер (заголовок + картинку)
     secretContainer.style.display = 'flex';
     setTimeout(() => {
       secretContainer.style.opacity = '1';
