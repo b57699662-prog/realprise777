@@ -47,7 +47,6 @@
   
   h1 { color: #fff; text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; margin-top: 70px; margin-bottom: 15px; font-size: 40px; text-align: center; z-index: 1; }
   
-  /* --- КНОПКА МУЗЫКИ --- */
   .music-btn {
     position: fixed;
     top: 20px;
@@ -90,7 +89,7 @@
 </head>
 <body>
 
-<!-- Плеер для фоновой музыки (loop = зациклено) -->
+<!-- Плеер для фоновой музыки (loop = зациклено, volume="0" - старт с тишины) -->
 <audio id="bg-music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
@@ -141,31 +140,54 @@
     }); 
   };
 
-  // --- ЛОГИКА МУЗЫКИ ---
+  // --- ЛОГИКА МУЗЫКИ С ПЛАВНЫМ НАРАСТАНИЕМ ---
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle');
   let isMusicPlaying = false;
+  let fadeInterval;
 
-  // Включаем музыку при первом клике в любом месте (обход блокировки браузера)
+  function startMusicWithFade() {
+    if (isMusicPlaying) return;
+    bgMusic.volume = 0; // Начинаем с нулевой громкости
+    bgMusic.play().then(() => {
+      isMusicPlaying = true;
+      musicBtn.innerText = "🔇 Выкл музыку";
+      
+      // Плавно повышаем громкость
+      let vol = 0;
+      clearInterval(fadeInterval); // Сбрасываем старый интервал, если был
+      fadeInterval = setInterval(() => {
+        if (vol < 0.5) { // Максимальная громкость 0.5 (50%)
+          vol += 0.02; // Шаг прибавления
+          bgMusic.volume = Math.min(vol, 0.5);
+        } else {
+          clearInterval(fadeInterval);
+        }
+      }, 100); // Прибавляем каждые 0.1 секунды
+      
+    }).catch(e => console.log("Автоплей заблокирован браузером"));
+  }
+
+  // Пытаемся запустить сразу при загрузке (вдруг браузер разрешит)
+  startMusicWithFade();
+
+  // Если браузер заблокировал, включаем при первом клике в любом месте
   document.body.addEventListener('click', () => {
     if (!isMusicPlaying) {
-      bgMusic.volume = 0.5; // Громкость 50%
-      bgMusic.play().then(() => {
-        isMusicPlaying = true;
-        musicBtn.innerText = "🔇 Выкл музыку";
-      }).catch(e => console.log("Автоплей заблокирован"));
+      startMusicWithFade();
     }
   }, { once: true });
 
   // Кнопка вкл/выкл
   musicBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // Чтобы клик по кнопке не дублировался
+    e.stopPropagation(); 
     if (bgMusic.paused) {
-      bgMusic.play();
-      musicBtn.innerText = "🔇 Выкл музыку";
+      startMusicWithFade();
     } else {
       bgMusic.pause();
+      clearInterval(fadeInterval); // Останавливаем нарастание громкости
       musicBtn.innerText = "🔊 Вкл музыку";
+      isMusicPlaying = false;
     }
   });
 
