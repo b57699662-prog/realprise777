@@ -60,11 +60,49 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  /* Скрытая 6-я картинка */
-  #image-6 { display: none; position: fixed; top: 120px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); z-index: 999; cursor: pointer; }
-  #image-6:hover { transform: translateX(-50%) scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
+  /* --- КОНТЕЙНЕР ДЛЯ САМОГО ДОРОГОГО ПОДАРКА --- */
+  #secret-gift-container { 
+    display: none; 
+    position: fixed; 
+    top: 80px; /* Чуть выше, чтобы влез заголовок */
+    left: 50%; 
+    transform: translateX(-50%) scale(0); 
+    opacity: 0; 
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    z-index: 999; 
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+  }
 
-  /* Питер в рамке (увеличил масштаб внутри, чтобы обрезать полосы) */
+  /* Заголовок над птичкой */
+  #secret-gift-title {
+    color: #ffd700;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Сама картинка с птичкой */
+  #image-6 { 
+    width: 200px; 
+    border: 4px solid #ffd700; 
+    border-radius: 25px; 
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); 
+    cursor: pointer; 
+    transition: transform 0.3s;
+  }
+  
+  #image-6:hover { 
+    transform: scale(1.1); 
+    box-shadow: 0 0 45px rgba(255, 215, 0, 1); 
+    border-color: #fff; 
+  }
+
+  /* Питер в рамке */
   .peter-wrapper {
     margin-top: 40px;
     width: 500px;
@@ -91,18 +129,28 @@
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <a id="item-1" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-1')"><img src="1.jpg" alt="1"></a>
-  <a id="item-2" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
-  <a id="item-3" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
+  <!-- ССЫЛКИ ПЕРЕМЕШАНЫ! -->
+  <!-- item-1: теперь ведет на Блок Питания (ARDOR) -->
+  <div id="item-1" class="num" onclick="toggleStrike('item-1'); showARDOR();"><img src="1.jpg" alt="1"></div>
   
-  <!-- ВНИМАНИЕ: Тут стоит 2.jpg, как ты просил ранее. Если хочешь тут другую картинку, поменяй на 4.jpg -->
-  <div id="item-4" class="num" onclick="toggleStrike('item-4'); showARDOR();"><img src="2.jpg" alt="4"></div>
+  <!-- item-2: теперь ведет на Геймпад -->
+  <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
   
-  <a id="item-5" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
+  <!-- item-3: теперь ведет на Коврик -->
+  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
+  
+  <!-- item-4: теперь ведет на Микрофон -->
+  <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
+  
+  <!-- item-5: теперь ведет на Клавиатуру -->
+  <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
 </div>
 
-<!-- ТУТ ИСПРАВЛЕНО НА 6.jpg.webp -->
-<img id="image-6" src="6.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
+<!-- Скрытый блок с заголовком и картинкой -->
+<div id="secret-gift-container">
+  <div id="secret-gift-title">Самый Дорогой Подарок</div>
+  <img id="image-6" src="6.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
+</div>
 
 <div class="peter-wrapper">
   <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
@@ -130,7 +178,7 @@
   };
 
   const expensiveBtn = document.getElementById('expensive-btn');
-  const img6 = document.getElementById('image-6');
+  const secretContainer = document.getElementById('secret-gift-container');
 
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
@@ -138,10 +186,11 @@
     const audio = new Audio('sound.mp3');
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
-    img6.style.display = 'block';
+    // Показываем весь контейнер (заголовок + картинку)
+    secretContainer.style.display = 'flex';
     setTimeout(() => {
-      img6.style.opacity = '1';
-      img6.style.transform = 'translateX(-50%) scale(1)';
+      secretContainer.style.opacity = '1';
+      secretContainer.style.transform = 'translateX(-50%) scale(1)';
     }, 50); 
   });
 
