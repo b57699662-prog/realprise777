@@ -13,16 +13,16 @@
     align-items: center; 
     background: linear-gradient(to bottom, #06111a, #0f2027, #203a43); 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-    overflow-y: auto; /* Разрешаем прокрутку, если экран маленький */
+    overflow-y: auto; 
     overflow-x: hidden;
     position: relative; 
     padding-bottom: 40px; 
-    padding-top: 40px; /* Добавили отступ сверху */
+    padding-top: 40px; 
   }
 
   /* --- БЫСТРЫЙ СНЕГ --- */
   .snow { 
-    position: fixed; /* Снег теперь фиксирован, чтобы не дергался при прокрутке */
+    position: fixed; 
     top: 0; left: 0; right: 0; bottom: 0; 
     background-image: 
       radial-gradient(4px 4px at 20px 30px, #fff, rgba(0,0,0,0)),
@@ -52,7 +52,8 @@
   .action-btn { margin-bottom: 25px; padding: 15px 30px; font-size: 18px; font-weight: bold; color: #fff; background: #ff4757; border: 2px solid #fff; border-radius: 10px; cursor: pointer; transition: 0.3s; z-index: 1000; box-shadow: 0 0 15px rgba(255, 71, 87, 0.7); }
   .action-btn:hover { background: #ff6b81; transform: scale(1.05); }
   
-  .container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 1000px; }
+  /* Расширил контейнер для 6 карточек в ряд */
+  .container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; padding: 20px; z-index: 1; max-width: 1200px; }
   
   .num { width: 160px; height: 160px; display: flex; justify-content: center; align-items: center; border: 4px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); border-radius: 25px; text-decoration: none; transition: 0.3s; overflow: hidden; background: #fff; position: relative; cursor: pointer; }
   .num img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
@@ -62,17 +63,79 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  #secret-gift-container { display: none; position: fixed; top: 80px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 999; text-align: center; flex-direction: column; align-items: center; }
-  #secret-gift-title { color: #ffd700; font-size: 28px; font-weight: bold; text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
-  #image-6 { width: 200px; border: 4px solid #ffd700; border-radius: 25px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); cursor: pointer; transition: transform 0.3s; }
-  #image-6:hover { transform: scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
+  /* --- СЕКРЕТНЫЙ БЛОК С ТЕКСТОВЫМИ КНОПКАМИ --- */
+  #secret-gift-container { 
+    display: none; 
+    position: fixed; 
+    top: 60px; 
+    left: 50%; 
+    transform: translateX(-50%) scale(0); 
+    opacity: 0; 
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    z-index: 999; 
+    text-align: center; 
+    flex-direction: column; 
+    align-items: center; 
+  }
+  
+  #secret-gift-title { 
+    color: #ffd700; 
+    font-size: 28px; 
+    font-weight: bold; 
+    text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000; 
+    margin-bottom: 15px; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+  }
+
+  .secret-imgs {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .secret-choice { 
+    width: 180px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    border: 4px solid #ffd700; 
+    border-radius: 25px; 
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); 
+    cursor: pointer; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  
+  .secret-choice:hover { 
+    transform: scale(1.1); 
+    box-shadow: 0 0 45px rgba(255, 215, 0, 1); 
+    border-color: #fff; 
+  }
+
+  .secret-choice.expensive {
+    color: #ff4757;
+    text-shadow: 0 0 10px #ff0000;
+  }
+
+  .secret-choice.cheaper {
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00aaff;
+  }
 
   .peter-wrapper { margin-top: 20px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
   .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
 
-  /* --- КНОПКА МУЗЫКИ (ТЕПЕРЬ ВНИЗУ) --- */
+  /* --- КНОПКА МУЗЫКИ ВНИЗУ --- */
   .music-btn {
-    margin-top: 20px; /* Отступ от Питера */
+    margin-top: 20px; 
     padding: 12px 25px;
     font-size: 16px;
     font-weight: bold;
@@ -105,18 +168,24 @@
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3')"><img src="3.jpg" alt="3"></a>
   <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
   <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
+  
+  <!-- НОВАЯ 8-Я КАРТОЧКА (визуально 6-я): МЫШЬ A4TECH BLOODY V7, КАРТИНКА КОТА (2.jpg) -->
+  <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8')"><img src="2.jpg" alt="8"></a>
 </div>
 
+<!-- СЕКРЕТНЫЙ БЛОК: ДВЕ ТЕКСТОВЫЕ КНОПКИ -->
 <div id="secret-gift-container">
   <div id="secret-gift-title">Самый Дорогой Подарок</div>
-  <img id="image-6" src="6.jpg.webp" alt="Самый дорогой подарок" onclick="showRTX()">
+  <div class="secret-imgs">
+    <div class="secret-choice expensive" onclick="showRTX()">ДОРОГО</div>
+    <div class="secret-choice cheaper" onclick="showSamsung()">ПОМЕНЬШЕ</div>
+  </div>
 </div>
 
 <div class="peter-wrapper">
   <img src="peter.gif" alt="Питер пишет" class="bottom-gif">
 </div>
 
-<!-- КНОПКА МУЗЫКИ ПЕРЕНЕСЕНА СЮДА -->
 <button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <script>
@@ -132,7 +201,7 @@
   }
   
   window.onload = function() { 
-    const items = ['item-1', 'item-2', 'item-3', 'item-4', 'item-5']; 
+    const items = ['item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-8']; 
     items.forEach(id => { 
       if (localStorage.getItem(id) === 'true') { 
         document.getElementById(id).classList.add('clicked'); 
@@ -140,60 +209,29 @@
     }); 
   };
 
-  // --- ЛОГИКА МУЗЫКИ С ПЛАВНЫМ НАРАСТАНИЕМ ---
+  // --- МУЗЫКА: ТОЛЬКО ПО КНОПКЕ ---
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle');
-  let isMusicPlaying = false;
-  let fadeInterval;
-
-  function startMusicWithFade() {
-    if (isMusicPlaying) return;
-    bgMusic.volume = 0; 
-    
-    bgMusic.play().then(() => {
-      isMusicPlaying = true;
-      musicBtn.innerText = "🔇 Выкл музыку";
-      
-      let vol = 0;
-      clearInterval(fadeInterval); 
-      fadeInterval = setInterval(() => {
-        if (vol < 0.15) { 
-          vol += 0.01; 
-          bgMusic.volume = Math.min(vol, 0.15); 
-        } else {
-          clearInterval(fadeInterval);
-        }
-      }, 150); 
-      
-    }).catch(e => console.log("Автоплей заблокирован браузером"));
-  }
-
-  startMusicWithFade();
-
-  document.body.addEventListener('click', () => {
-    if (!isMusicPlaying) {
-      startMusicWithFade();
-    }
-  }, { once: true });
+  bgMusic.volume = 0.15;
 
   musicBtn.addEventListener('click', (e) => {
     e.stopPropagation(); 
     if (bgMusic.paused) {
-      startMusicWithFade();
+      bgMusic.play().catch(err => console.log("Ошибка воспроизведения:", err));
+      musicBtn.innerText = "🔇 Выкл музыку";
     } else {
       bgMusic.pause();
-      clearInterval(fadeInterval); 
       musicBtn.innerText = "🔊 Вкл музыку";
-      isMusicPlaying = false;
     }
   });
 
-  // --- ОСТАЛЬНАЯ ЛОГИКА ---
+  // --- ПОКАЗ СЕКРЕТНЫХ ПОДАРКОВ ---
   const expensiveBtn = document.getElementById('expensive-btn');
   const secretContainer = document.getElementById('secret-gift-container');
 
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
+    
     const audio = new Audio('sound.mp3');
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
@@ -208,6 +246,13 @@
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
     newWindow.document.write(`<html><head><title>RTX 3060</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 20vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00ff00; }</style></head><body><h1>RTX 3060</h1></body></html>`); 
+    newWindow.document.close(); 
+  }
+
+  function showSamsung() { 
+    const newWindow = window.open(); 
+    if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
+    newWindow.document.write(`<html><head><title>SAMSUNG A51</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 14vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00aaff; }</style></head><body><h1>SAMSUNG A51</h1></body></html>`); 
     newWindow.document.close(); 
   }
 
