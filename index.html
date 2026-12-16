@@ -20,6 +20,77 @@
     padding-top: 40px; 
   }
 
+  /* --- ЭКРАН ПРИВЕТСТВИЯ ПЕРЕД САЙТОМ --- */
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(to bottom, #06111a, #0f2027, #203a43);
+    z-index: 20000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  #intro-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .intro-box {
+    max-width: 560px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    border: 4px solid #ffd700;
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.6);
+  }
+
+  .intro-box h2 {
+    margin: 0 0 18px;
+    color: #ffd700;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000;
+  }
+
+  .intro-box p {
+    color: #fff;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+
+  .intro-box .intro-highlight {
+    color: #00e5ff;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+  }
+
+  #start-btn {
+    margin-top: 22px;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: #ff4757;
+    border: 2px solid #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.8);
+  }
+
+  #start-btn:hover {
+    background: #ff6b81;
+    transform: scale(1.05);
+  }
+
   /* --- БЫСТРЫЙ СНЕГ --- */
   .snow { 
     position: fixed; 
@@ -57,10 +128,6 @@
   .num { width: 160px; height: 160px; display: flex; justify-content: center; align-items: center; border: 4px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); border-radius: 25px; text-decoration: none; transition: 0.3s; overflow: hidden; background: #fff; position: relative; cursor: pointer; }
   .num img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
   .num:hover { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 35px rgba(255, 215, 0, 0.9); border-color: #fff; }
-  
-  .num.clicked { border-color: #555; box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
-  .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
-  .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
   /* --- СЕКРЕТНЫЙ БЛОК --- */
   #secret-gift-container { 
@@ -157,6 +224,16 @@
 </head>
 <body>
 
+<!-- ЭКРАН ПРИВЕТСТВИЯ -->
+<div id="intro-overlay">
+  <div class="intro-box">
+    <h2>🎁 Выбор подарков ✨</h2>
+    <p>Тебе нужно выбрать <span class="intro-highlight">2 подарка</span>:<br>🎄 на Новый год и 🎂 на День рождения.</p>
+    <p>Подарки можно сначала посмотреть,<br>а потом выбрать подходящий вариант.</p>
+    <button id="start-btn">Перейти к подаркам →</button>
+  </div>
+</div>
+
 <audio id="bg-music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
@@ -168,6 +245,7 @@
 <audio id="keyboard-sound" src="keyboard.mp3"></audio>
 <audio id="mouse-sound" src="mouse.mp3"></audio>
 <audio id="samsung-sound" src="samsung.mp3"></audio>
+<audio id="rtx-sound" src="rtx.mp3"></audio>
 
 <!-- SVG для линии связи и текста -->
 <svg id="link-svg">
@@ -190,26 +268,14 @@
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <!-- 1-я карточка (Блок питания ARDOR) -->
-  <div id="item-1" class="num" onclick="toggleStrike('item-1'); playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
-  
-  <!-- 2-я карточка (Геймпад) -->
-  <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2'); playGamepadSound();"><img src="2.jpg" alt="2"></a>
-  
-  <!-- 3-я карточка (Коврик Тето) -->
-  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3'); playTetoSound();"><img src="3.jpg" alt="3"></a>
-  
-  <!-- 4-я карточка (Микрофон) -->
-  <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4'); playMicSound();"><img src="2.jpg" alt="4"></a>
-  
-  <!-- 5-я карточка (Клавиатура) -->
-  <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5'); playKeyboardSound();"><img src="5.jpg" alt="5"></a>
-  
-  <!-- 8-я карточка (Мышь) -->
-  <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8'); playMouseSound();"><img src="2.jpg" alt="8"></a>
+  <div id="item-1" class="num" onclick="playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
+  <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="playGamepadSound();"><img src="2.jpg" alt="2"></a>
+  <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="playTetoSound();"><img src="3.jpg" alt="3"></a>
+  <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="playMicSound();"><img src="2.jpg" alt="4"></a>
+  <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="playKeyboardSound();"><img src="5.jpg" alt="5"></a>
+  <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="playMouseSound();"><img src="2.jpg" alt="8"></a>
 </div>
 
-<!-- СЕКРЕТНЫЙ БЛОК -->
 <div id="secret-gift-container">
   <div id="secret-gift-title">Самый Дорогой Подарок</div>
   <div class="secret-imgs">
@@ -225,9 +291,13 @@
 <button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <script>
-  // Если хочешь, чтобы зачёркивание сохранялось при перезаходе — удали следующую строчку
-  localStorage.clear();
-  
+  // Закрытие экрана приветствия
+  const introOverlay = document.getElementById('intro-overlay');
+  const startBtn = document.getElementById('start-btn');
+  startBtn.addEventListener('click', () => {
+    introOverlay.classList.add('hidden');
+  });
+
   let ardorSoundPlayed = false;
   const ardorSound = document.getElementById('ardor-sound');
   function playArdorSound() {
@@ -291,23 +361,14 @@
     }
   }
 
-  function toggleStrike(id) { 
-    const el = document.getElementById(id); 
-    if (el.classList.contains('clicked')) { 
-      el.classList.remove('clicked'); localStorage.removeItem(id); 
-    } else { 
-      el.classList.add('clicked'); localStorage.setItem(id, 'true'); 
-    } 
+  let rtxSoundPlayed = false;
+  const rtxSound = document.getElementById('rtx-sound');
+  function playRtxSound() {
+    if (!rtxSoundPlayed) {
+      rtxSoundPlayed = true;
+      rtxSound.play().catch(e => console.log("Звук RTX заблокирован:", e));
+    }
   }
-  
-  window.onload = function() { 
-    const items = ['item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-8']; 
-    items.forEach(id => { 
-      if (localStorage.getItem(id) === 'true') { 
-        document.getElementById(id).classList.add('clicked'); 
-      } 
-    }); 
-  };
 
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle');
@@ -376,6 +437,7 @@
   });
 
   function showRTX() { 
+    playRtxSound();
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
     newWindow.document.write(`<html><head><title>RTX 3060</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 20vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00ff00; }</style></head><body><h1>RTX 3060</h1></body></html>`); 
