@@ -122,30 +122,30 @@
   }
   .link-path {
     stroke: url(#linkGrad);
-    stroke-width: 4;
+    stroke-width: 5;
     fill: none;
-    stroke-dasharray: 12 8;
+    stroke-dasharray: 14 10;
     animation: dashMove 0.8s linear infinite;
     filter: drop-shadow(0 0 8px #ffd700);
   }
   @keyframes dashMove {
-    from { stroke-dashoffset: 20; }
+    from { stroke-dashoffset: 24; }
     to { stroke-dashoffset: 0; }
   }
 
-  /* Текст "СВЯЗЬ" вдоль линии */
+  /* Текст "СВЯЗЬ" вдоль линии — УВЕЛИЧЕН */
   .link-label {
     fill: #ffd700;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 6px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 10px;
     text-transform: uppercase;
-    filter: drop-shadow(0 0 6px #ff4757) drop-shadow(0 0 12px #ffd700);
+    filter: drop-shadow(0 0 8px #ff4757) drop-shadow(0 0 16px #ffd700);
     animation: pulseText 1s infinite alternate;
   }
   @keyframes pulseText {
-    from { opacity: 0.7; }
+    from { opacity: 0.75; }
     to { opacity: 1; }
   }
 
@@ -200,7 +200,7 @@
   <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8')"><img src="2.jpg" alt="8"></a>
 </div>
 
-<!-- СЕКРЕТНЫЙ БЛОК (БЕЗ ПОДПИСЕЙ RTX И SAMSUNG) -->
+<!-- СЕКРЕТНЫЙ БЛОК -->
 <div id="secret-gift-container">
   <div id="secret-gift-title">Самый Дорогой Подарок</div>
   <div class="secret-imgs">
@@ -280,13 +280,23 @@
     const r1 = btnExp.getBoundingClientRect();
     const r2 = item1.getBoundingClientRect();
 
-    const x1 = r1.left + r1.width / 2;
-    const y1 = r1.bottom;
-    const x2 = r2.left + r2.width / 2;
-    const y2 = r2.top;
+    // Точка на кнопке "ДОРОГО"
+    let x1 = r1.left + r1.width / 2;
+    let y1 = r1.bottom;
+    // Точка на 1-й карточке (ARDOR)
+    let x2 = r2.left + r2.width / 2;
+    let y2 = r2.top;
 
-    const midY = (y1 + y2) / 2 + 20;
-    linkPath.setAttribute('d', `M ${x1} ${y1} C ${x1 - 40} ${midY}, ${x2 + 40} ${midY}, ${x2} ${y2}`);
+    // ВАЖНО: чтобы текст не переворачивался, линия всегда должна идти слева направо.
+    // Если кнопка "ДОРОГО" правее карточки — меняем точки местами.
+    if (x1 > x2) {
+      [x1, x2] = [x2, x1];
+      [y1, y2] = [y2, y1];
+    }
+
+    // Делаем широкий изгиб, чтобы крупное слово "СВЯЗЬ" красиво легло вдоль дуги
+    const midY = (y1 + y2) / 2 + 60;
+    linkPath.setAttribute('d', `M ${x1} ${y1} C ${x1 + 80} ${midY}, ${x2 - 80} ${midY}, ${x2} ${y2}`);
     linkSvg.style.display = 'block';
   }
 
