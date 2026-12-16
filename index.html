@@ -20,6 +20,7 @@
     padding-top: 40px; 
   }
 
+  /* --- БЫСТРЫЙ СНЕГ --- */
   .snow { 
     position: fixed; 
     top: 0; left: 0; right: 0; bottom: 0; 
@@ -61,11 +62,11 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
-  /* --- СЕКРЕТНЫЙ БЛОК СО "СВЯЗЬЮ" --- */
+  /* --- СЕКРЕТНЫЙ БЛОК --- */
   #secret-gift-container { 
     display: none; 
     position: fixed; 
-    top: 40px; 
+    top: 30px; 
     left: 50%; 
     transform: translateX(-50%) scale(0); 
     opacity: 0; 
@@ -86,61 +87,58 @@
     letter-spacing: 2px; 
   }
 
-  /* Линия связи между двумя подарками */
-  .link-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 15px;
-  }
-  .link-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: #ffd700;
-    box-shadow: 0 0 10px #ffd700;
-    animation: pulse 1s infinite alternate;
-  }
-  .link-bar {
-    width: 160px; height: 4px;
-    background: linear-gradient(90deg, #ff4757, #00e5ff);
-    border-radius: 4px;
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
-    animation: glow 1.5s infinite alternate;
-  }
-  @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
-  @keyframes glow { from { box-shadow: 0 0 8px rgba(255,215,0,0.5); } to { box-shadow: 0 0 20px rgba(255,215,0,1); } }
-
   .secret-imgs { display: flex; gap: 30px; justify-content: center; align-items: center; }
   
   .secret-choice { 
-    width: 180px; height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    background: rgba(0, 0, 0, 0.75); border: 4px solid #ffd700; border-radius: 25px;
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
-    font-size: 26px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; user-select: none;
+    width: 180px; 
+    height: 100px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85); 
+    border: 4px solid #ffd700; 
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); 
+    cursor: pointer; 
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-size: 26px; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    user-select: none;
   }
   .secret-choice:hover { transform: scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
   .secret-choice.expensive { color: #ff4757; text-shadow: 0 0 10px #ff0000; }
   .secret-choice.cheaper { color: #00e5ff; text-shadow: 0 0 10px #00aaff; }
+  .choice-sub { font-size: 12px; font-weight: normal; text-transform: none; letter-spacing: 0; color: #fff; margin-top: 6px; opacity: 0.85; }
 
-  /* Подписи под кнопками */
-  .choice-sub {
-    font-size: 12px;
-    font-weight: normal;
-    text-transform: none;
-    letter-spacing: 0;
-    color: #fff;
-    margin-top: 6px;
-    opacity: 0.85;
+  /* SVG для линии связи */
+  #link-svg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 998;
+    display: none;
+  }
+  .link-path {
+    stroke: url(#linkGrad);
+    stroke-width: 4;
+    fill: none;
+    stroke-dasharray: 12 8;
+    animation: dashMove 0.8s linear infinite;
+    filter: drop-shadow(0 0 8px #ffd700);
+  }
+  @keyframes dashMove {
+    from { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
   }
 
   .peter-wrapper { margin-top: 20px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
   .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
 
-  .music-btn {
-    margin-top: 20px; padding: 12px 25px; font-size: 16px; font-weight: bold; color: #fff;
-    background: rgba(0, 0, 0, 0.7); border: 2px solid #ffd700; border-radius: 10px;
-    cursor: pointer; z-index: 10000; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); transition: 0.3s;
-  }
+  .music-btn { margin-top: 20px; padding: 12px 25px; font-size: 16px; font-weight: bold; color: #fff; background: rgba(0, 0, 0, 0.7); border: 2px solid #ffd700; border-radius: 10px; cursor: pointer; z-index: 10000; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); transition: 0.3s; }
   .music-btn:hover { background: rgba(255, 215, 0, 0.2); transform: scale(1.05); }
 </style>
 </head>
@@ -153,39 +151,49 @@
 <audio id="ardor-sound" src="ardor.mp3"></audio>
 <audio id="teto-sound" src="teto.mp3"></audio>
 
+<!-- SVG для линии связи между RTX и Блоком Питания -->
+<svg id="link-svg">
+  <defs>
+    <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4757" />
+      <stop offset="50%" stop-color="#ffd700" />
+      <stop offset="100%" stop-color="#00e5ff" />
+    </linearGradient>
+  </defs>
+  <path id="link-path" class="link-path" d="" />
+</svg>
+
 <div class="snow"></div>
 <h1>🎉 Выбери Мне Подарок ✨</h1>
 
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
+  <!-- 1-я карточка (Блок питания ARDOR) — к ней идёт связь -->
   <div id="item-1" class="num" onclick="toggleStrike('item-1'); playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
+  
   <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
+  
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3'); playTetoSound();"><img src="3.jpg" alt="3"></a>
+  
   <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
+  
   <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
+  
   <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8')"><img src="2.jpg" alt="8"></a>
 </div>
 
-<!-- СЕКРЕТНЫЙ БЛОК СО СВЯЗЬЮ -->
+<!-- СЕКРЕТНЫЙ БЛОК -->
 <div id="secret-gift-container">
   <div id="secret-gift-title">Самый Дорогой Подарок</div>
-
-  <!-- Полосочки-связь -->
-  <div class="link-line">
-    <div class="link-dot"></div>
-    <div class="link-bar"></div>
-    <div class="link-dot"></div>
-  </div>
-
   <div class="secret-imgs">
-    <div class="secret-choice expensive" onclick="showRTX()">
+    <div id="btn-expensive" class="secret-choice expensive" onclick="showRTX()">
       ДОРОГО
       <span class="choice-sub">RTX 3060</span>
     </div>
-    <div class="secret-choice cheaper" onclick="showARDOR()">
+    <div class="secret-choice cheaper" onclick="showSamsung()">
       ПОМЕНЬШЕ
-      <span class="choice-sub">ARDOR 650WGF</span>
+      <span class="choice-sub">SAMSUNG A51</span>
     </div>
   </div>
 </div>
@@ -235,6 +243,7 @@
     }); 
   };
 
+  // --- МУЗЫКА ---
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle');
   bgMusic.volume = 0.15;
@@ -250,6 +259,38 @@
     }
   });
 
+  // --- СВЯЗЬ МЕЖДУ RTX И БЛОКОМ ПИТАНИЯ (АРДОР) ---
+  const linkSvg = document.getElementById('link-svg');
+  const linkPath = document.getElementById('link-path');
+
+  function drawLink() {
+    const btnExp = document.getElementById('btn-expensive');
+    const item1 = document.getElementById('item-1');
+    if (!btnExp || !item1) return;
+
+    const r1 = btnExp.getBoundingClientRect();
+    const r2 = item1.getBoundingClientRect();
+
+    // Точка старта: низ кнопки "ДОРОГО"
+    const x1 = r1.left + r1.width / 2;
+    const y1 = r1.bottom;
+    // Точка конца: верх 1-й карточки (ARDOR)
+    const x2 = r2.left + r2.width / 2;
+    const y2 = r2.top;
+
+    // Рисуем красивую дугу/линию
+    const midY = (y1 + y2) / 2;
+    linkPath.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+    linkSvg.style.display = 'block';
+  }
+
+  window.addEventListener('resize', () => {
+    if (linkSvg.style.display === 'block') {
+      drawLink();
+    }
+  });
+
+  // --- ПОКАЗ СЕКРЕТНЫХ ПОДАРКОВ ---
   const expensiveBtn = document.getElementById('expensive-btn');
   const secretContainer = document.getElementById('secret-gift-container');
 
@@ -263,6 +304,11 @@
       secretContainer.style.opacity = '1';
       secretContainer.style.transform = 'translateX(-50%) scale(1)';
     }, 50); 
+
+    // Рисуем линию после того, как блок появился и анимация завершилась
+    setTimeout(() => {
+      drawLink();
+    }, 550);
   });
 
   function showRTX() { 
