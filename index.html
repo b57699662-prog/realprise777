@@ -61,10 +61,11 @@
   .num.clicked img { opacity: 0.3; filter: grayscale(100%); }
   .num.clicked::after { content: ''; position: absolute; top: 50%; left: -10%; width: 120%; height: 8px; background-color: #ff4757; transform: translateY(-50%) rotate(-45deg); box-shadow: 0 0 15px #ff4757; }
   
+  /* --- СЕКРЕТНЫЙ БЛОК СО "СВЯЗЬЮ" --- */
   #secret-gift-container { 
     display: none; 
     position: fixed; 
-    top: 60px; 
+    top: 40px; 
     left: 50%; 
     transform: translateX(-50%) scale(0); 
     opacity: 0; 
@@ -85,10 +86,34 @@
     letter-spacing: 2px; 
   }
 
-  .secret-imgs { display: flex; gap: 20px; justify-content: center; align-items: center; }
+  /* Линия связи между двумя подарками */
+  .link-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .link-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #ffd700;
+    box-shadow: 0 0 10px #ffd700;
+    animation: pulse 1s infinite alternate;
+  }
+  .link-bar {
+    width: 160px; height: 4px;
+    background: linear-gradient(90deg, #ff4757, #00e5ff);
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+    animation: glow 1.5s infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
+  @keyframes glow { from { box-shadow: 0 0 8px rgba(255,215,0,0.5); } to { box-shadow: 0 0 20px rgba(255,215,0,1); } }
+
+  .secret-imgs { display: flex; gap: 30px; justify-content: center; align-items: center; }
   
   .secret-choice { 
-    width: 180px; height: 100px; display: flex; justify-content: center; align-items: center;
+    width: 180px; height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center;
     background: rgba(0, 0, 0, 0.75); border: 4px solid #ffd700; border-radius: 25px;
     box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
     font-size: 26px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; user-select: none;
@@ -96,6 +121,17 @@
   .secret-choice:hover { transform: scale(1.1); box-shadow: 0 0 45px rgba(255, 215, 0, 1); border-color: #fff; }
   .secret-choice.expensive { color: #ff4757; text-shadow: 0 0 10px #ff0000; }
   .secret-choice.cheaper { color: #00e5ff; text-shadow: 0 0 10px #00aaff; }
+
+  /* Подписи под кнопками */
+  .choice-sub {
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #fff;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
 
   .peter-wrapper { margin-top: 20px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
   .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
@@ -110,12 +146,11 @@
 </head>
 <body>
 
-<!-- Фоновая музыка -->
 <audio id="bg-music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ЗВУК ТОЛЬКО ДЛЯ КОВРИКА TETO. Назови свой файл teto.mp3 и закинь на GitHub -->
+<audio id="ardor-sound" src="ardor.mp3"></audio>
 <audio id="teto-sound" src="teto.mp3"></audio>
 
 <div class="snow"></div>
@@ -124,22 +159,34 @@
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <div id="item-1" class="num" onclick="toggleStrike('item-1'); showARDOR();"><img src="1.jpg" alt="1"></div>
+  <div id="item-1" class="num" onclick="toggleStrike('item-1'); playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
   <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
-  
-  <!-- ВОТ ТУТ КАРТОЧКА С КОВРИКОМ ТЕТО (item-3) - ДОБАВЛЕН ВЫЗОВ playTetoSound() -->
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3'); playTetoSound();"><img src="3.jpg" alt="3"></a>
-  
   <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
   <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
   <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8')"><img src="2.jpg" alt="8"></a>
 </div>
 
+<!-- СЕКРЕТНЫЙ БЛОК СО СВЯЗЬЮ -->
 <div id="secret-gift-container">
   <div id="secret-gift-title">Самый Дорогой Подарок</div>
+
+  <!-- Полосочки-связь -->
+  <div class="link-line">
+    <div class="link-dot"></div>
+    <div class="link-bar"></div>
+    <div class="link-dot"></div>
+  </div>
+
   <div class="secret-imgs">
-    <div class="secret-choice expensive" onclick="showRTX()">ДОРОГО</div>
-    <div class="secret-choice cheaper" onclick="showSamsung()">ПОМЕНЬШЕ</div>
+    <div class="secret-choice expensive" onclick="showRTX()">
+      ДОРОГО
+      <span class="choice-sub">RTX 3060</span>
+    </div>
+    <div class="secret-choice cheaper" onclick="showARDOR()">
+      ПОМЕНЬШЕ
+      <span class="choice-sub">ARDOR 650WGF</span>
+    </div>
   </div>
 </div>
 
@@ -152,22 +199,22 @@
 <script>
   localStorage.clear();
   
-  // --- ЗВУК ДЛЯ КОВРИКА ТЕТО ---
+  let ardorSoundPlayed = false;
+  const ardorSound = document.getElementById('ardor-sound');
+  function playArdorSound() {
+    if (!ardorSoundPlayed) {
+      ardorSoundPlayed = true;
+      ardorSound.play().catch(e => console.log("Звук ARDOR заблокирован:", e));
+    }
+  }
+
   let tetoSoundPlayed = false;
   const tetoSound = document.getElementById('teto-sound');
-
   function playTetoSound() {
-    // Если хочешь, чтобы звук играл ТОЛЬКО 1 РАЗ за всё время — оставь эту проверку.
-    // Если хочешь, чтобы звук был каждый раз при клике на Тето — удали условие if (!tetoSoundPlayed)
     if (!tetoSoundPlayed) {
       tetoSoundPlayed = true;
       tetoSound.play().catch(e => console.log("Звук Тето заблокирован:", e));
     }
-    
-    /* Вариант "каждый раз":
-    tetoSound.currentTime = 0;
-    tetoSound.play().catch(e => console.log("Звук Тето заблокирован:", e));
-    */
   }
 
   function toggleStrike(id) { 
@@ -188,7 +235,6 @@
     }); 
   };
 
-  // --- МУЗЫКА: ТОЛЬКО ПО КНОПКЕ ---
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle');
   bgMusic.volume = 0.15;
@@ -204,7 +250,6 @@
     }
   });
 
-  // --- ПОКАЗ СЕКРЕТНЫХ ПОДАРКОВ ---
   const expensiveBtn = document.getElementById('expensive-btn');
   const secretContainer = document.getElementById('secret-gift-container');
 
