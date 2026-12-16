@@ -133,7 +133,6 @@
     to { stroke-dashoffset: 0; }
   }
 
-  /* Текст "СВЯЗЬ" вдоль линии — УВЕЛИЧЕН */
   .link-label {
     fill: #ffd700;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -163,7 +162,12 @@
 </audio>
 
 <audio id="ardor-sound" src="ardor.mp3"></audio>
+<audio id="gamepad-sound" src="gamepad.mp3"></audio>
 <audio id="teto-sound" src="teto.mp3"></audio>
+<audio id="mic-sound" src="microphone.mp3"></audio>
+<audio id="keyboard-sound" src="keyboard.mp3"></audio>
+<audio id="mouse-sound" src="mouse.mp3"></audio>
+<audio id="samsung-sound" src="samsung.mp3"></audio>
 
 <!-- SVG для линии связи и текста -->
 <svg id="link-svg">
@@ -189,15 +193,20 @@
   <!-- 1-я карточка (Блок питания ARDOR) -->
   <div id="item-1" class="num" onclick="toggleStrike('item-1'); playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
   
-  <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2')"><img src="2.jpg" alt="2"></a>
+  <!-- 2-я карточка (Геймпад) -->
+  <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="toggleStrike('item-2'); playGamepadSound();"><img src="2.jpg" alt="2"></a>
   
+  <!-- 3-я карточка (Коврик Тето) -->
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="toggleStrike('item-3'); playTetoSound();"><img src="3.jpg" alt="3"></a>
   
-  <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4')"><img src="2.jpg" alt="4"></a>
+  <!-- 4-я карточка (Микрофон) -->
+  <a id="item-4" class="num" href="https://www.ozon.ru/product/igrovoy-dinamicheskiy-mikrofon-fifine-ampligame-am8t-belyy-dlya-kompyutera-1594096539/" target="_blank" onclick="toggleStrike('item-4'); playMicSound();"><img src="2.jpg" alt="4"></a>
   
-  <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5')"><img src="5.jpg" alt="5"></a>
+  <!-- 5-я карточка (Клавиатура) -->
+  <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="toggleStrike('item-5'); playKeyboardSound();"><img src="5.jpg" alt="5"></a>
   
-  <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8')"><img src="2.jpg" alt="8"></a>
+  <!-- 8-я карточка (Мышь) -->
+  <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="toggleStrike('item-8'); playMouseSound();"><img src="2.jpg" alt="8"></a>
 </div>
 
 <!-- СЕКРЕТНЫЙ БЛОК -->
@@ -216,6 +225,7 @@
 <button id="music-toggle" class="music-btn">🔊 Вкл музыку</button>
 
 <script>
+  // Если хочешь, чтобы зачёркивание сохранялось при перезаходе — удали следующую строчку
   localStorage.clear();
   
   let ardorSoundPlayed = false;
@@ -227,12 +237,57 @@
     }
   }
 
+  let gamepadSoundPlayed = false;
+  const gamepadSound = document.getElementById('gamepad-sound');
+  function playGamepadSound() {
+    if (!gamepadSoundPlayed) {
+      gamepadSoundPlayed = true;
+      gamepadSound.play().catch(e => console.log("Звук геймпада заблокирован:", e));
+    }
+  }
+
   let tetoSoundPlayed = false;
   const tetoSound = document.getElementById('teto-sound');
   function playTetoSound() {
     if (!tetoSoundPlayed) {
       tetoSoundPlayed = true;
       tetoSound.play().catch(e => console.log("Звук Тето заблокирован:", e));
+    }
+  }
+
+  let micSoundPlayed = false;
+  const micSound = document.getElementById('mic-sound');
+  function playMicSound() {
+    if (!micSoundPlayed) {
+      micSoundPlayed = true;
+      micSound.play().catch(e => console.log("Звук микрофона заблокирован:", e));
+    }
+  }
+
+  let keyboardSoundPlayed = false;
+  const keyboardSound = document.getElementById('keyboard-sound');
+  function playKeyboardSound() {
+    if (!keyboardSoundPlayed) {
+      keyboardSoundPlayed = true;
+      keyboardSound.play().catch(e => console.log("Звук клавиатуры заблокирован:", e));
+    }
+  }
+
+  let mouseSoundPlayed = false;
+  const mouseSound = document.getElementById('mouse-sound');
+  function playMouseSound() {
+    if (!mouseSoundPlayed) {
+      mouseSoundPlayed = true;
+      mouseSound.play().catch(e => console.log("Звук мыши заблокирован:", e));
+    }
+  }
+
+  let samsungSoundPlayed = false;
+  const samsungSound = document.getElementById('samsung-sound');
+  function playSamsungSound() {
+    if (!samsungSoundPlayed) {
+      samsungSoundPlayed = true;
+      samsungSound.play().catch(e => console.log("Звук SAMSUNG заблокирован:", e));
     }
   }
 
@@ -280,21 +335,16 @@
     const r1 = btnExp.getBoundingClientRect();
     const r2 = item1.getBoundingClientRect();
 
-    // Точка на кнопке "ДОРОГО"
     let x1 = r1.left + r1.width / 2;
     let y1 = r1.bottom;
-    // Точка на 1-й карточке (ARDOR)
     let x2 = r2.left + r2.width / 2;
     let y2 = r2.top;
 
-    // ВАЖНО: чтобы текст не переворачивался, линия всегда должна идти слева направо.
-    // Если кнопка "ДОРОГО" правее карточки — меняем точки местами.
     if (x1 > x2) {
       [x1, x2] = [x2, x1];
       [y1, y2] = [y2, y1];
     }
 
-    // Делаем широкий изгиб, чтобы крупное слово "СВЯЗЬ" красиво легло вдоль дуги
     const midY = (y1 + y2) / 2 + 60;
     linkPath.setAttribute('d', `M ${x1} ${y1} C ${x1 + 80} ${midY}, ${x2 - 80} ${midY}, ${x2} ${y2}`);
     linkSvg.style.display = 'block';
@@ -333,6 +383,7 @@
   }
 
   function showSamsung() { 
+    playSamsungSound();
     const newWindow = window.open(); 
     if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
     newWindow.document.write(`<html><head><title>SAMSUNG A51</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 14vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00aaff; }</style></head><body><h1>SAMSUNG A51</h1></body></html>`); 
