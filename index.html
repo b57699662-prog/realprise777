@@ -91,6 +91,40 @@
     transform: scale(1.05);
   }
 
+  /* --- ЭКРАН-ЗАГЛУШКА ВМЕСТО ВСПЛЫВАЮЩИХ ОКОН --- */
+  #info-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 30000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  #info-text {
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .info-hint {
+    position: fixed;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    text-transform: none;
+    font-weight: normal;
+  }
+
   /* --- БЫСТРЫЙ СНЕГ --- */
   .snow { 
     position: fixed; 
@@ -234,6 +268,12 @@
   </div>
 </div>
 
+<!-- ЭКРАН ДЛЯ RTX / SAMSUNG / ARDOR (ВМЕСТО ОКОН) -->
+<div id="info-overlay">
+  <h1 id="info-text"></h1>
+  <div class="info-hint">Нажми в любом месте, чтобы закрыть</div>
+</div>
+
 <audio id="bg-music" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
@@ -297,7 +337,22 @@
     introOverlay.classList.add('hidden');
   });
 
-  // --- ЗВУКИ ПОДАРКОВ (ТИХИЕ) ---
+  // --- ЛОГИКА ВНУТРЕННЕГО ЭКРАНА ---
+  const infoOverlay = document.getElementById('info-overlay');
+  const infoText = document.getElementById('info-text');
+
+  infoOverlay.addEventListener('click', () => {
+    infoOverlay.style.display = 'none';
+  });
+
+  function showInfo(htmlText, fontSizeVw, glowColor) {
+    infoText.innerHTML = htmlText;
+    infoText.style.fontSize = fontSizeVw + 'vw';
+    infoText.style.textShadow = `0 0 20px ${glowColor}, 0 0 40px ${glowColor}`;
+    infoOverlay.style.display = 'flex';
+  }
+
+  // --- ЗВУКИ ПОДАРКОВ ---
   let ardorSoundPlayed = false;
   const ardorSound = document.getElementById('ardor-sound');
   ardorSound.volume = 0.35;
@@ -328,7 +383,6 @@
     }
   }
 
-  // 4-я карточка (микрофон) - обычная тихая громкость
   let micSoundPlayed = false;
   const micSound = document.getElementById('mic-sound');
   micSound.volume = 0.35;
@@ -339,10 +393,9 @@
     }
   }
 
-  // 5-я карточка (клавиатура) - ОСОБЕННО ТИХАЯ
   let keyboardSoundPlayed = false;
   const keyboardSound = document.getElementById('keyboard-sound');
-  keyboardSound.volume = 0.12;
+  keyboardSound.volume = 0.12; // Клавиатура особенно тихая
   function playKeyboardSound() {
     if (!keyboardSoundPlayed) {
       keyboardSoundPlayed = true;
@@ -449,38 +502,16 @@
 
   function showRTX() { 
     playRtxSound();
-    const newWindow = window.open(); 
-    if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
-    newWindow.document.write(`<html><head><title>RTX 3060</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 20vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00ff00; }</style></head><body><h1>RTX 3060</h1></body></html>`); 
-    newWindow.document.close(); 
+    showInfo('RTX 3060', 20, '#00ff00');
   }
 
   function showSamsung() { 
     playSamsungSound();
-    const newWindow = window.open(); 
-    if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
-    newWindow.document.write(`<html><head><title>SAMSUNG A51</title><style>body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; } h1 { font-size: 14vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #00aaff; }</style></head><body><h1>SAMSUNG A51</h1></body></html>`); 
-    newWindow.document.close(); 
+    showInfo('SAMSUNG A51', 14, '#00aaff');
   }
 
   function showARDOR() {
-    const newWindow = window.open(); 
-    if (!newWindow) { alert("Пожалуйста, разрешите всплывающие окна!"); return; } 
-    newWindow.document.write(`
-      <html>
-        <head>
-          <title>ARDOR GAMING ORIGIN 650WGF</title>
-          <style>
-            body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #000; color: #fff; overflow: hidden; padding: 20px; }
-            h1 { font-size: 8vw; font-family: 'Arial', sans-serif; font-weight: bold; text-align: center; text-transform: uppercase; text-shadow: 0 0 20px #ff4500; line-height: 1.2; }
-          </style>
-        </head>
-        <body>
-          <h1>Блок питания<br>ARDOR GAMING<br>ORIGIN 650WGF</h1>
-        </body>
-      </html>
-    `); 
-    newWindow.document.close(); 
+    showInfo('Блок питания<br>ARDOR GAMING<br>ORIGIN 650WGF', 8, '#ff4500');
   }
 </script>
 </body>
