@@ -271,10 +271,7 @@
   <div id="item-1" class="num" onclick="playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
   <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="playGamepadSound();"><img src="2.jpg" alt="2"></a>
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="playTetoSound();"><img src="3.jpg" alt="3"></a>
-  
-  <!-- ОБНОВЛЕННАЯ ССЫЛКА НА МИКРОФОН MAONO PD200XS -->
   <a id="item-4" class="num" href="https://www.ozon.ru/product/dinamicheskiy-mikrofon-maono-pd200xs-interfeys-usbc-xlr-vklyuchaya-pantograf-mikrofon-3799915191/?at=1n6u1TvthkHljeKPoLNDva-Tl2YIzezY&sh=k88XAaNehA" target="_blank" onclick="playMicSound();"><img src="2.jpg" alt="4"></a>
-  
   <a id="item-5" class="num" href="https://www.ozon.ru/product/klaviatura-igrovaya-membrannaya-98-furycube-ip98-pro-besprovodnaya-s-podsvetkoy-besshumnaya-4468673683/" target="_blank" onclick="playKeyboardSound();"><img src="5.jpg" alt="5"></a>
   <a id="item-8" class="num" href="https://www.ozon.ru/product/igrovaya-mysh-a4tech-bloody-v7-6000-cpi-s-podsvetkoy-provodnaya-usb-chernyy-1577605940/?at=1kuu1R8w5Zc-hm1qPESCi33s_mma2SmX&sh=k88XAd5msA" target="_blank" onclick="playMouseSound();"><img src="2.jpg" alt="8"></a>
 </div>
@@ -300,8 +297,10 @@
     introOverlay.classList.add('hidden');
   });
 
+  // --- ЗВУКИ ПОДАРКОВ (ТИХИЕ) ---
   let ardorSoundPlayed = false;
   const ardorSound = document.getElementById('ardor-sound');
+  ardorSound.volume = 0.35;
   function playArdorSound() {
     if (!ardorSoundPlayed) {
       ardorSoundPlayed = true;
@@ -311,6 +310,7 @@
 
   let gamepadSoundPlayed = false;
   const gamepadSound = document.getElementById('gamepad-sound');
+  gamepadSound.volume = 0.35;
   function playGamepadSound() {
     if (!gamepadSoundPlayed) {
       gamepadSoundPlayed = true;
@@ -320,6 +320,7 @@
 
   let tetoSoundPlayed = false;
   const tetoSound = document.getElementById('teto-sound');
+  tetoSound.volume = 0.35;
   function playTetoSound() {
     if (!tetoSoundPlayed) {
       tetoSoundPlayed = true;
@@ -327,8 +328,10 @@
     }
   }
 
+  // 4-я карточка (микрофон) - обычная тихая громкость
   let micSoundPlayed = false;
   const micSound = document.getElementById('mic-sound');
+  micSound.volume = 0.35;
   function playMicSound() {
     if (!micSoundPlayed) {
       micSoundPlayed = true;
@@ -336,8 +339,10 @@
     }
   }
 
+  // 5-я карточка (клавиатура) - ОСОБЕННО ТИХАЯ
   let keyboardSoundPlayed = false;
   const keyboardSound = document.getElementById('keyboard-sound');
+  keyboardSound.volume = 0.12;
   function playKeyboardSound() {
     if (!keyboardSoundPlayed) {
       keyboardSoundPlayed = true;
@@ -347,6 +352,7 @@
 
   let mouseSoundPlayed = false;
   const mouseSound = document.getElementById('mouse-sound');
+  mouseSound.volume = 0.35;
   function playMouseSound() {
     if (!mouseSoundPlayed) {
       mouseSoundPlayed = true;
@@ -356,6 +362,7 @@
 
   let samsungSoundPlayed = false;
   const samsungSound = document.getElementById('samsung-sound');
+  samsungSound.volume = 0.35;
   function playSamsungSound() {
     if (!samsungSoundPlayed) {
       samsungSoundPlayed = true;
@@ -365,6 +372,7 @@
 
   let rtxSoundPlayed = false;
   const rtxSound = document.getElementById('rtx-sound');
+  rtxSound.volume = 0.35;
   function playRtxSound() {
     if (!rtxSoundPlayed) {
       rtxSoundPlayed = true;
@@ -425,6 +433,7 @@
   expensiveBtn.addEventListener('click', () => {
     expensiveBtn.style.display = 'none';
     const audio = new Audio('sound.mp3');
+    audio.volume = 0.3;
     audio.play().catch(e => console.log("Звук заблокирован браузером"));
 
     secretContainer.style.display = 'flex';
