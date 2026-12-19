@@ -98,31 +98,53 @@
     inset: 0;
     background: #000;
     z-index: 30000;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 30px;
     padding: 20px;
     text-align: center;
     cursor: pointer;
   }
 
-  #info-text {
+  .overlay-rtx {
     color: #fff;
+    font-family: 'Arial', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(42px, 11vw, 140px);
+    text-shadow: 0 0 20px #00ff00, 0 0 45px #00ff00;
+    line-height: 1;
+  }
+
+  .overlay-psu {
+    color: #ff4500;
     font-family: 'Arial', sans-serif;
     font-weight: bold;
     text-transform: uppercase;
-    line-height: 1.2;
-    margin: 0;
+    font-size: clamp(18px, 4vw, 46px);
+    text-shadow: 0 0 15px #ff4500, 0 0 30px #ff4500;
+    line-height: 1.25;
+    max-width: 92vw;
+  }
+
+  .overlay-samsung {
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(38px, 10vw, 130px);
+    text-shadow: 0 0 20px #00aaff, 0 0 45px #00aaff;
+    line-height: 1.1;
   }
 
   .info-hint {
     position: fixed;
-    bottom: 25px;
+    bottom: 20px;
     left: 0;
     right: 0;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.45);
     font-size: 14px;
-    text-transform: none;
-    font-weight: normal;
   }
 
   /* --- БЫСТРЫЙ СНЕГ --- */
@@ -231,9 +253,9 @@
   </div>
 </div>
 
-<!-- ЭКРАН ДЛЯ RTX+БП / SAMSUNG (ВМЕСТО ОКОН) -->
+<!-- ЭКРАН ДЛЯ RTX+БП / SAMSUNG -->
 <div id="info-overlay">
-  <h1 id="info-text"></h1>
+  <div id="info-content"></div>
   <div class="info-hint">Нажми в любом месте, чтобы закрыть</div>
 </div>
 
@@ -255,7 +277,6 @@
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <!-- Остались 5 обычных подарков -->
   <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="playGamepadSound();"><img src="2.jpg" alt="2"></a>
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="playTetoSound();"><img src="3.jpg" alt="3"></a>
   <a id="item-4" class="num" href="https://www.ozon.ru/product/dinamicheskiy-mikrofon-maono-pd200xs-interfeys-usbc-xlr-vklyuchaya-pantograf-mikrofon-3799915191/?at=1n6u1TvthkHljeKPoLNDva-Tl2YIzezY&sh=k88XAaNehA" target="_blank" onclick="playMicSound();"><img src="2.jpg" alt="4"></a>
@@ -285,18 +306,11 @@
   });
 
   const infoOverlay = document.getElementById('info-overlay');
-  const infoText = document.getElementById('info-text');
+  const infoContent = document.getElementById('info-content');
 
   infoOverlay.addEventListener('click', () => {
     infoOverlay.style.display = 'none';
   });
-
-  function showInfo(htmlText, fontSizeVw, glowColor) {
-    infoText.innerHTML = htmlText;
-    infoText.style.fontSize = fontSizeVw + 'vw';
-    infoText.style.textShadow = `0 0 20px ${glowColor}, 0 0 40px ${glowColor}`;
-    infoOverlay.style.display = 'flex';
-  }
 
   // --- ЗВУКИ ПОДАРКОВ ---
   let gamepadSoundPlayed = false;
@@ -331,7 +345,7 @@
 
   let keyboardSoundPlayed = false;
   const keyboardSound = document.getElementById('keyboard-sound');
-  keyboardSound.volume = 0.12; // Клавиатура особенно тихая
+  keyboardSound.volume = 0.12;
   function playKeyboardSound() {
     if (!keyboardSoundPlayed) {
       keyboardSoundPlayed = true;
@@ -400,19 +414,22 @@
     }, 50); 
   });
 
-  // ОБЪЕДИНЕНО: RTX 3060 + Блок питания ARDOR
+  // RTX 3060 + Блок питания ARDOR
   function showRTX() { 
     playRtxSound();
-    showInfo(
-      'RTX 3060<br><span style="font-size: 0.38em; color: #ff4500; text-shadow: 0 0 15px #ff4500;">Блок питания<br>ARDOR GAMING ORIGIN 650WGF</span>',
-      16,
-      '#00ff00'
-    );
+    infoContent.innerHTML = `
+      <div class="overlay-rtx">RTX 3060</div>
+      <div class="overlay-psu">Блок питания<br>ARDOR GAMING ORIGIN 650WGF</div>
+    `;
+    infoOverlay.style.display = 'flex';
   }
 
   function showSamsung() { 
     playSamsungSound();
-    showInfo('SAMSUNG A51', 14, '#00aaff');
+    infoContent.innerHTML = `
+      <div class="overlay-samsung">SAMSUNG A51</div>
+    `;
+    infoOverlay.style.display = 'flex';
   }
 </script>
 </body>
