@@ -212,43 +212,6 @@
   .secret-choice.expensive { color: #ff4757; text-shadow: 0 0 10px #ff0000; }
   .secret-choice.cheaper { color: #00e5ff; text-shadow: 0 0 10px #00aaff; }
 
-  /* SVG для линии связи и текста */
-  #link-svg {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 998;
-    display: none;
-  }
-  .link-path {
-    stroke: url(#linkGrad);
-    stroke-width: 5;
-    fill: none;
-    stroke-dasharray: 14 10;
-    animation: dashMove 0.8s linear infinite;
-    filter: drop-shadow(0 0 8px #ffd700);
-  }
-  @keyframes dashMove {
-    from { stroke-dashoffset: 24; }
-    to { stroke-dashoffset: 0; }
-  }
-
-  .link-label {
-    fill: #ffd700;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 10px;
-    text-transform: uppercase;
-    filter: drop-shadow(0 0 8px #ff4757) drop-shadow(0 0 16px #ffd700);
-    animation: pulseText 1s infinite alternate;
-  }
-  @keyframes pulseText {
-    from { opacity: 0.75; }
-    to { opacity: 1; }
-  }
-
   .peter-wrapper { margin-top: 20px; width: 500px; max-width: 90%; height: 300px; border: 4px solid #ffd700; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); overflow: hidden; display: flex; justify-content: center; align-items: center; z-index: 1; background: #000; }
   .bottom-gif { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
 
@@ -268,7 +231,7 @@
   </div>
 </div>
 
-<!-- ЭКРАН ДЛЯ RTX / SAMSUNG / ARDOR (ВМЕСТО ОКОН) -->
+<!-- ЭКРАН ДЛЯ RTX+БП / SAMSUNG (ВМЕСТО ОКОН) -->
 <div id="info-overlay">
   <h1 id="info-text"></h1>
   <div class="info-hint">Нажми в любом месте, чтобы закрыть</div>
@@ -278,7 +241,6 @@
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<audio id="ardor-sound" src="ardor.mp3"></audio>
 <audio id="gamepad-sound" src="gamepad.mp3"></audio>
 <audio id="teto-sound" src="teto.mp3"></audio>
 <audio id="mic-sound" src="microphone.mp3"></audio>
@@ -287,28 +249,13 @@
 <audio id="samsung-sound" src="samsung.mp3"></audio>
 <audio id="rtx-sound" src="rtx.mp3"></audio>
 
-<!-- SVG для линии связи и текста -->
-<svg id="link-svg">
-  <defs>
-    <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff4757" />
-      <stop offset="50%" stop-color="#ffd700" />
-      <stop offset="100%" stop-color="#00e5ff" />
-    </linearGradient>
-  </defs>
-  <path id="link-path" class="link-path" d="" />
-  <text class="link-label">
-    <textPath href="#link-path" startOffset="50%" text-anchor="middle">С В Я З Ь</textPath>
-  </text>
-</svg>
-
 <div class="snow"></div>
 <h1>🎉 Выбери Мне Подарок ✨</h1>
 
 <button id="expensive-btn" class="action-btn">💎 Показать самый дорогой подарок</button>
 
 <div class="container">
-  <div id="item-1" class="num" onclick="playArdorSound(); showARDOR();"><img src="1.jpg" alt="1"></div>
+  <!-- Остались 5 обычных подарков -->
   <a id="item-2" class="num" href="https://www.ozon.ru/product/besprovodnoy-geympad-dzhoystik-dlya-igrovoy-konsoli-pk-telefona-bluetooth-6168461449/" target="_blank" onclick="playGamepadSound();"><img src="2.jpg" alt="2"></a>
   <a id="item-3" class="num" href="https://www.ozon.ru/product/kovrik-dlya-myshki-kasane-teto-5990161894/" target="_blank" onclick="playTetoSound();"><img src="3.jpg" alt="3"></a>
   <a id="item-4" class="num" href="https://www.ozon.ru/product/dinamicheskiy-mikrofon-maono-pd200xs-interfeys-usbc-xlr-vklyuchaya-pantograf-mikrofon-3799915191/?at=1n6u1TvthkHljeKPoLNDva-Tl2YIzezY&sh=k88XAaNehA" target="_blank" onclick="playMicSound();"><img src="2.jpg" alt="4"></a>
@@ -337,7 +284,6 @@
     introOverlay.classList.add('hidden');
   });
 
-  // --- ЛОГИКА ВНУТРЕННЕГО ЭКРАНА ---
   const infoOverlay = document.getElementById('info-overlay');
   const infoText = document.getElementById('info-text');
 
@@ -353,16 +299,6 @@
   }
 
   // --- ЗВУКИ ПОДАРКОВ ---
-  let ardorSoundPlayed = false;
-  const ardorSound = document.getElementById('ardor-sound');
-  ardorSound.volume = 0.35;
-  function playArdorSound() {
-    if (!ardorSoundPlayed) {
-      ardorSoundPlayed = true;
-      ardorSound.play().catch(e => console.log("Звук ARDOR заблокирован:", e));
-    }
-  }
-
   let gamepadSoundPlayed = false;
   const gamepadSound = document.getElementById('gamepad-sound');
   gamepadSound.volume = 0.35;
@@ -448,38 +384,6 @@
     }
   });
 
-  const linkSvg = document.getElementById('link-svg');
-  const linkPath = document.getElementById('link-path');
-
-  function drawLink() {
-    const btnExp = document.getElementById('btn-expensive');
-    const item1 = document.getElementById('item-1');
-    if (!btnExp || !item1) return;
-
-    const r1 = btnExp.getBoundingClientRect();
-    const r2 = item1.getBoundingClientRect();
-
-    let x1 = r1.left + r1.width / 2;
-    let y1 = r1.bottom;
-    let x2 = r2.left + r2.width / 2;
-    let y2 = r2.top;
-
-    if (x1 > x2) {
-      [x1, x2] = [x2, x1];
-      [y1, y2] = [y2, y1];
-    }
-
-    const midY = (y1 + y2) / 2 + 60;
-    linkPath.setAttribute('d', `M ${x1} ${y1} C ${x1 + 80} ${midY}, ${x2 - 80} ${midY}, ${x2} ${y2}`);
-    linkSvg.style.display = 'block';
-  }
-
-  window.addEventListener('resize', () => {
-    if (linkSvg.style.display === 'block') {
-      drawLink();
-    }
-  });
-
   const expensiveBtn = document.getElementById('expensive-btn');
   const secretContainer = document.getElementById('secret-gift-container');
 
@@ -494,24 +398,21 @@
       secretContainer.style.opacity = '1';
       secretContainer.style.transform = 'translateX(-50%) scale(1)';
     }, 50); 
-
-    setTimeout(() => {
-      drawLink();
-    }, 550);
   });
 
+  // ОБЪЕДИНЕНО: RTX 3060 + Блок питания ARDOR
   function showRTX() { 
     playRtxSound();
-    showInfo('RTX 3060', 20, '#00ff00');
+    showInfo(
+      'RTX 3060<br><span style="font-size: 0.38em; color: #ff4500; text-shadow: 0 0 15px #ff4500;">Блок питания<br>ARDOR GAMING ORIGIN 650WGF</span>',
+      16,
+      '#00ff00'
+    );
   }
 
   function showSamsung() { 
     playSamsungSound();
     showInfo('SAMSUNG A51', 14, '#00aaff');
-  }
-
-  function showARDOR() {
-    showInfo('Блок питания<br>ARDOR GAMING<br>ORIGIN 650WGF', 8, '#ff4500');
   }
 </script>
 </body>
